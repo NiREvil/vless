@@ -1,263 +1,236 @@
+import base64
+import datetime
+import json
 import logging
 import os
 import random
-import re
+import sys
 import time
-from datetime import datetime
+from urllib.parse import quote
 
 import requests
-from bs4 import BeautifulSoup
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
-# Set up logging for better debugging and tracking
+NUM_ACCOUNTS = int(os.environ.get("NUM_WARP_ACCOUNTS", 2))
+ENDPOINTS_PER_ACCOUNT = int(os.environ.get("ENDPOINTS_PER_ACCOUNT", 25))
+MTU = 1280
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PARENT_DIR = os.path.dirname(SCRIPT_DIR)
+OUTPUT_PATHS = [
+    os.path.join(PARENT_DIR, "sub", "v2rayng-wg.txt"),
+    os.path.join(PARENT_DIR, "sub", "exclave-wg.txt"),
+]
+
+CLOUDFLARE_PUBLIC_KEY = "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+DNS_SERVERS = "1.1.1.1,1.0.0.1,8.8.8.8,8.8.4.4,2606:4700:4700::1111"
+
+ipv4_prefixes = ["8.6.112.", "8.34.70.", "162.159.195.", "188.114.96.", "188.114.97."]
+
+ports_str = os.environ.get(
+    "AVAILABLE_PORTS",
+    "500 854 859 864 878 880 890 891 894 903 908 928 934 939 942 943 945 946 955 968 987 988 1002 1010 1014 1018 1070 1074 1180 1387 1701 1843 2371 2408 2506 3138 3476 3581 3854 4177 4198 4233 4500 5279 5956 7103 7152 7156 7281 7559 8319 8742 8854 8886",
+)
+available_ports = [int(p) for p in ports_str.split()]
+
 logging.basicConfig(
-    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    handlers=[logging.StreamHandler(sys.stdout)],
 )
 logger = logging.getLogger(__name__)
 
-# Telegram channels to fetch configs from
-CHANNELS = {
-    "diwire": "https://t.me/s/Diwire",
-    "freewireguard": "https://t.me/s/freewireguard",
-}
 
-# Directory and file paths for storing configs
-OUTPUT_DIR = "sub"
-OUTPUT_FILES = {
-    "neko": "nekobox-wg.txt",
-    "husi": "husi-wg.txt",
-    "exclave": "exclave-wg.txt",
-    "v2ray": "v2rayng-wg.txt",
-}
-
-# Maximum number of configs to keep for each type
-MAX_CONFIGS = {
-    "neko": float("inf"),
-    "husi": float("inf"),
-    "exclave": float("inf"),
-    "v2ray": 80,  # Maximum 80 configs
-}
+class RateLimitError(Exception):
+    pass
 
 
-def read_existing_configs(file_path):
-    """Read existing configs from a file"""
-    logger.info(f"Reading existing configs from {file_path}")
-    if os.path.exists(file_path):
-        with open(file_path, "r", encoding="utf-8") as f:
-            return set(f.read().strip().split("\n"))
-    return set()
+def byte_to_base64(myb):
+    return base64.b64encode(myb).decode("utf-8")
 
 
-def write_configs_to_file(configs, file_path, max_count, keep_order=False):
-    """Write configs to a file, limiting to max_count"""
-    config_list = configs if isinstance(configs, list) else list(configs)
-
-    if len(config_list) > max_count:
-        logger.warning(f"Too many configs for {file_path}. Limiting to {max_count}")
-        if file_path.endswith("v2rayng-wg.txt"):
-            config_list = random.sample(config_list, max_count)
-        else:
-            config_list = config_list[-max_count:]
-
-    with open(file_path, "w", encoding="utf-8") as f:
-        if keep_order and file_path != os.path.join(OUTPUT_DIR, OUTPUT_FILES["v2ray"]):
-            f.write("\n".join(config_list))
-        else:
-            f.write("\n".join(sorted(config_list)))
-
-    logger.info(f"Wrote {len(config_list)} configs to {file_path}")
-
-
-def fetch_telegram_page(channel_url, max_pages=5, max_retries=3):
-    """Fetch multiple pages from the Telegram channel"""
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Cache-Control": "no-cache",
-    }
-    all_html = ""
-    last_message_id = None
-
-    for page in range(max_pages):
-        url = (
-            channel_url
-            if last_message_id is None
-            else f"{channel_url}?before={last_message_id}"
-        )
-        logger.info(f"Fetching page {page + 1}: {url}")
-        try:
-            response = requests.get(url, headers=headers, timeout=30)
-            response.raise_for_status()
-            html = response.text
-            all_html += html
-
-            soup = BeautifulSoup(html, "html.parser")
-            messages = soup.find_all("div", class_="tgme_widget_message")
-            if not messages:
-                break
-            last_message_id = min(
-                int(m.get("data-post", "0").split("/")[-1])
-                for m in messages
-                if m.get("data-post")
-            )
-            time.sleep(2)  # Delay to avoid being blocked
-        except Exception as e:
-            logger.error(f"Error fetching page {url}: {e!s}")
-            break
-
-    return all_html
-
-
-def extract_configs_from_diwire(html_content):
-    """Extract configs from Diwire channel in chronological order"""
-    soup = BeautifulSoup(html_content, "html.parser")
-    configs = {"neko": [], "husi": [], "exclave": []}
-
-    message_containers = soup.find_all("div", class_="tgme_widget_message")
-    logger.info(f"Found {len(message_containers)} messages in Diwire channel")
-
-    message_containers.sort(
-        key=lambda x: (
-            int(x.get("data-post", "0").split("/")[-1]) if x.get("data-post") else 0
-        )
+def generate_public_key(key_bytes):
+    private_key = X25519PrivateKey.from_private_bytes(key_bytes)
+    public_key = private_key.public_key()
+    return public_key.public_bytes(
+        encoding=serialization.Encoding.Raw,
+        format=serialization.PublicFormat.Raw,
     )
 
-    patterns = {
-        "neko": r"sn://[^\s]+",
-        "husi": r"husi://[^\s]+",
-        "exclave": r"exclave://[^\s]+",
-    }
 
-    for container in message_containers:
-        message = container.find("div", class_="tgme_widget_message_text")
-        if not message or not message.text:
-            continue
-
-        for config_type, pattern in patterns.items():
-            for match in re.finditer(pattern, message.text):
-                config = match.group(0)
-                if config not in configs[config_type]:
-                    configs[config_type].append(config)
-
-    for config_type, config_list in configs.items():
-        logger.info(f"Extracted {len(config_list)} {config_type} configs from Diwire")
-
-    return configs
-
-
-def extract_configs_from_freewireguard(html_content):
-    """Extract WireGuard configs from freewireguard channel in chronological order"""
-    soup = BeautifulSoup(html_content, "html.parser")
-    configs = []
-
-    message_containers = soup.find_all("div", class_="tgme_widget_message")
-    logger.info(f"Found {len(message_containers)} messages in freewireguard channel")
-
-    message_containers.sort(
-        key=lambda x: (
-            int(x.get("data-post", "0").split("/")[-1]) if x.get("data-post") else 0
-        )
+def generate_private_key():
+    private_key = X25519PrivateKey.generate()
+    private_bytes = private_key.private_bytes(
+        encoding=serialization.Encoding.Raw,
+        format=serialization.PrivateFormat.Raw,
+        encryption_algorithm=serialization.NoEncryption(),
     )
-
-    for container in message_containers:
-        message = container.find("div", class_="tgme_widget_message_text")
-        if not message or not message.text:
-            continue
-
-        for match in re.finditer(r"wireguard://[^\s]+", message.text):
-            config = match.group(0)
-            base_config = config.split("#")[0]
-            configs.append(f"{base_config}#REvil{len(configs) + 1}")
-
-    logger.info(f"Extracted {len(configs)} configs from freewireguard")
-    return configs
+    key = list(private_bytes)
+    key[0] &= 248
+    key[31] &= 127
+    key[31] |= 64
+    return bytes(key)
 
 
-def verify_and_clean_configs(configs):
-    """Verify and clean configs, preserving order for lists"""
-    cleaned_configs = {}
-
-    for config_type, config_collection in configs.items():
-        if isinstance(config_collection, list):
-            cleaned = []
-            seen = set()
-            for config in config_collection:
-                config = config.strip()
-                if config and config not in seen:
-                    cleaned.append(config)
-                    seen.add(config)
-            cleaned_configs[config_type] = cleaned
-            if len(cleaned) != len(config_collection):
-                logger.warning(
-                    f"Removed {len(config_collection) - len(cleaned)} invalid or duplicate {config_type} configs"
-                )
-        else:
-            cleaned = set()
-            for config in config_collection:
-                config = config.strip()
-                if config:
-                    cleaned.add(config)
-            cleaned_configs[config_type] = cleaned
-            if len(cleaned) != len(config_collection):
-                logger.warning(
-                    f"Removed {len(config_collection) - len(cleaned)} invalid {config_type} configs"
-                )
-
-    return cleaned_configs
+def should_retry(exception):
+    if isinstance(exception, RateLimitError):
+        return True
+    if isinstance(exception, requests.exceptions.HTTPError):
+        if 500 <= exception.response.status_code < 600:
+            return True
+    return False
 
 
-def fetch_configs():
-    """Main function to fetch and store configs"""
+def log_before_sleep(retry_state):
+    exc = retry_state.outcome.exception()
+    if isinstance(exc, requests.exceptions.HTTPError):
+        status_code = exc.response.status_code if exc.response is not None else "N/A"
+        logger.warning(f"Retrying due to HTTP {status_code} error: {exc}")
+    elif isinstance(exc, RateLimitError):
+        logger.warning("Retrying due to Cloudflare rate limiting (429)")
+    else:
+        logger.warning(f"Retrying due to exception: {exc}")
+
+
+@retry(
+    stop=stop_after_attempt(6),
+    wait=wait_exponential(multiplier=1, min=5, max=60),
+    retry=retry_if_exception(should_retry),
+    reraise=True,
+    before_sleep=log_before_sleep,
+)
+def register_key_on_CF(pub_key):
+    logger.info(f"Registering public key: {pub_key[:10]}...")
     try:
-        logger.info("Starting configuration fetch process")
-        os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-        # Fetch configs from Diwire
-        try:
-            diwire_html = fetch_telegram_page(CHANNELS["diwire"], max_pages=5)
-            diwire_configs = extract_configs_from_diwire(diwire_html)
-
-            for config_type in ["neko", "husi", "exclave"]:
-                output_path = os.path.join(OUTPUT_DIR, OUTPUT_FILES[config_type])
-                max_count = MAX_CONFIGS[config_type]
-                write_configs_to_file(
-                    diwire_configs[config_type], output_path, max_count, keep_order=True
-                )
-                logger.info(
-                    f"Completely rewrote {config_type} configs with {len(diwire_configs[config_type])} configs in chronological order"
-                )
-        except Exception as e:
-            logger.error(f"Error fetching from Diwire: {e!s}")
-
-        # Fetch configs from freewireguard
-        try:
-            freewireguard_html = fetch_telegram_page(
-                CHANNELS["freewireguard"], max_pages=5
-            )
-            v2ray_configs = extract_configs_from_freewireguard(freewireguard_html)
-
-            # Get the latest 80 configs
-            latest_v2ray_configs = (
-                v2ray_configs[-80:] if len(v2ray_configs) > 80 else v2ray_configs
-            )
-
-            # Write to file
-            output_path = os.path.join(OUTPUT_DIR, OUTPUT_FILES["v2ray"])
-            write_configs_to_file(
-                latest_v2ray_configs, output_path, max_count=80, keep_order=True
-            )
-            logger.info(f"Wrote {len(latest_v2ray_configs)} configs to v2rayng-wg.txt")
-        except Exception as e:
-            logger.error(f"Error fetching from freewireguard: {e!s}")
-
-        logger.info(f"Successfully synced at - {datetime.now()}")
-    except Exception as e:
-        logger.error(f"Error occurred in fetch_configs: {e!s}")
+        url = "https://api.cloudflareclient.com/v0a4005/reg"
+        install_id = base64.b64encode(os.urandom(12)).decode("utf-8")
+        fcm_token = (
+            f"{install_id}:APA91b{base64.b64encode(os.urandom(138)).decode('utf-8')}"
+        )
+        body = {
+            "key": pub_key,
+            "install_id": install_id,
+            "fcm_token": fcm_token,
+            "warp_enabled": True,
+            "tos": datetime.datetime.now(datetime.timezone.utc)
+            .isoformat()
+            .replace("+00:00", "Z"),
+            "type": "Android",
+            "model": "PC",
+            "locale": "en_US",
+        }
+        headers = {
+            "Content-Type": "application/json; charset=UTF-8",
+            "Host": "api.cloudflareclient.com",
+            "Connection": "Keep-Alive",
+            "Accept-Encoding": "gzip",
+            "User-Agent": "okhttp/3.12.1",
+        }
+        time.sleep(random.uniform(1.5, 2.5))
+        with requests.post(
+            url, data=json.dumps(body), headers=headers, timeout=25
+        ) as r:
+            if r.status_code == 429:
+                retry_after = r.headers.get("Retry-After")
+                wait_time = int(retry_after) if retry_after else 15
+                logger.warning(f"Rate limit hit. Waiting {wait_time}s.")
+                time.sleep(wait_time)
+                raise RateLimitError("Rate limit exceeded")
+            r.raise_for_status()
+            return r
+    except requests.exceptions.Timeout:
+        raise requests.exceptions.RequestException("API request timed out")
+    except requests.exceptions.RequestException as e:
+        logger.error(f"Failed to connect to Cloudflare API: {e}")
         raise
 
 
+def reserved_to_decimal(client_id):
+    if isinstance(client_id, (list, tuple)):
+        return ",".join(str(int(b)) for b in client_id)
+    raw = base64.b64decode(client_id + "=" * (-len(client_id) % 4))
+    return ",".join(str(b) for b in raw)
+
+
+def register_account():
+    priv_bytes = generate_private_key()
+    priv_string = byte_to_base64(priv_bytes)
+    pub_string = byte_to_base64(generate_public_key(priv_bytes))
+
+    result = register_key_on_CF(pub_string)
+    if not result or result.status_code != 200:
+        logger.error(f"API failed: {result.status_code if result else 'N/A'}")
+        sys.exit(1)
+
+    resp = result.json()
+    config_data = resp.get("config", {})
+    client_id = config_data.get("client_id")
+    addresses = config_data.get("interface", {}).get("addresses", {})
+
+    if not client_id:
+        logger.error("Could not find 'client_id' in API response.")
+        sys.exit(1)
+
+    return {
+        "private_key": priv_string,
+        "reserved": reserved_to_decimal(client_id),
+        "v4": addresses.get("v4") or "172.16.0.2",
+        "v6": addresses.get("v6"),
+    }
+
+
+def generate_endpoint(used):
+    while True:
+        endpoint = (
+            f"{random.choice(ipv4_prefixes)}{random.randint(1, 254)}",
+            random.choice(available_ports),
+        )
+        if endpoint not in used:
+            used.add(endpoint)
+            return endpoint
+
+
+def build_config_uri(account, server, port, index):
+    address = f"{account['v4']}/32"
+    if account["v6"]:
+        address += f",{account['v6']}/128"
+    return (
+        f"wireguard://{quote(account['private_key'], safe='')}@{server}:{port}"
+        f"?address={address}"
+        f"&reserved={account['reserved']}"
+        f"&publickey={quote(CLOUDFLARE_PUBLIC_KEY, safe='/=')}"
+        f"&dns={DNS_SERVERS}"
+        f"&mtu={MTU}"
+        f"#NiREvil-{index}"
+    )
+
+
+def main():
+    configs = []
+    used_endpoints = set()
+    index = 1
+
+    for _ in range(NUM_ACCOUNTS):
+        account = register_account()
+        logger.info(f"Registered account with reserved: {account['reserved']}")
+        for _ in range(ENDPOINTS_PER_ACCOUNT):
+            server, port = generate_endpoint(used_endpoints)
+            configs.append(build_config_uri(account, server, port, index))
+            index += 1
+
+    content = "\n".join(configs) + "\n"
+    for path in OUTPUT_PATHS:
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(content)
+            logger.info(f"Wrote {len(configs)} configs to {path}")
+        except OSError as e:
+            logger.error(f"Error writing output {path}: {e}")
+            sys.exit(1)
+
+
 if __name__ == "__main__":
-    try:
-        fetch_configs()
-        logger.info("Completed the configuration fetch process successfully")
-    except Exception as e:
-        logger.error(f"Script execution failed: {e!s}")
+    main()
