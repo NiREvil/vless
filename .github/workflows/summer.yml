@@ -1,13 +1,12 @@
 name: SummerTime
 
 on:
-#  push:
-#    branches: ['main']
-#    paths:
-#      - '**/summer.*'
-#      - 'sub/*.txt'
-#  schedule:
-#    - cron: '30 1,9,17 * * *'
+  push:
+    branches: ['main']
+    paths:
+      - '**/summer.*'
+  schedule:
+    - cron: '0 5,13 * * *'
   workflow_dispatch:
 
 permissions:
@@ -45,13 +44,13 @@ jobs:
 
       - name: Commit and push if changes any
         run: |
-          git config --local user.name "google-labs-jules[bot]'"
-          git config --local user.email "161369871+google-labs-jules[bot]@users.noreply.github.com"
+          git config --local user.name "Rose Sync Bot"
+          git config --local user.email "362610422+RoseSync-Bot@users.noreply.github.com"
           git add sub/*.txt
 
           if ! git diff --quiet || ! git diff --staged --quiet; then
-            git commit -m "WireGuard configs harvest at: $(TZ='Asia/Tehran' date '+%H:%M:%S')" \
-                       -m "The new wireguard configurations were obtained from Telegram channels, And subsequently added to the list corresponding to their respective clients." \
+            git commit -m "WireGuard configs generated at: $(TZ='Asia/Tehran' date '+%H:%M:%S')" \
+                       -m "The new wireguard configurations were generated from fresh Cloudflare Warp registrations, And subsequently added to the list corresponding to their respective clients." \
                        --author="Diana-Cl <135276904+Diana-Cl@users.noreply.github.com>"
             git push || exit 1
           else
