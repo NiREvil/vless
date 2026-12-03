@@ -9,6 +9,7 @@ import time
 
 import requests
 from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
@@ -26,50 +27,49 @@ ENTRY_PROXY_BASE_NAME = os.environ.get("ENTRY_PROXY_BASE_NAME", "EU-ENTRY")
 MAIN_SELECTOR_GROUP_NAME = os.environ.get("MAIN_SELECTOR_GROUP_NAME", "⚪PROXIES")
 DIALER_URL_TEST_GROUP_NAME = f"🇮🇷AUTO-{DIALER_PROXY_BASE_NAME}"
 ENTRY_URL_TEST_GROUP_NAME = f"🇪🇺AUTO-{ENTRY_PROXY_BASE_NAME}"
-MASQUE_URL_TEST_GROUP_NAME = "AUTO-MASQUE"
+MASQUE_URL_TEST_GROUP_NAME = "🎭AUTO-MASQUE"
 ENTRY_SERVER = "162.159.192.1"
 ENTRY_PORT = 2408
 
 MASQUE_PUBLIC_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w=="
-MASQUE_CONFIGS = [
-    {
-        "name": "MASQUE-01",
-        "server": "162.159.198.90",
-        "port": 500,
-        "sni": "www.cloudflare.com",
-        "private_key": "MHcCAQEEIEH+0J3SjeA8/nWSIWAT+z37prtg/dCCFyZFaZxh+eKYoAoGCCqGSM49AwEHoUQDQgAEsROcukB88dfTeTyj9EgLk2LMviMrg0Ell0Z7tjz78c4RQn3p4rdI1OLAGXKMix+MPdMrX5SYaEpjwJPkocH0Cg==",
-        "ip": "172.16.0.2",
-        "ipv6": "2606:4700:110:8904:8bf8:d2b9:f16:1f66",
-    },
-    {
-        "name": "MASQUE-02",
-        "server": "162.159.198.171",
-        "port": 443,
-        "sni": "profile.activision.com",
-        "private_key": "MHcCAQEEIEH+0J3SjeA8/nWSIWAT+z37prtg/dCCFyZFaZxh+eKYoAoGCCqGSM49AwEHoUQDQgAEsROcukB88dfTeTyj9EgLk2LMviMrg0Ell0Z7tjz78c4RQn3p4rdI1OLAGXKMix+MPdMrX5SYaEpjwJPkocH0Cg==",
-        "ip": "172.16.0.2",
-        "ipv6": "2606:4700:110:8904:8bf8:d2b9:f16:1f66",
-    },
-    {
-        "name": "MASQUE-03",
-        "server": "162.159.198.17",
-        "port": 4443,
-        "sni": "tgju.org",
-        "private_key": "MHcCAQEEIK+pLLvBNNV366AIXqqoga8KGEOqua8+0mBB1mSzRb7EoAoGCCqGSM49AwEHoUQDQgAEF5WW5QFXDf8Uato4niqZsUAF9kqItM79F2tyeY6+S02d63toZ0TwTERdquYKsgNPbf/NZPtZ5Gpx1CZsS/07jg==",
-        "ip": "172.16.0.2",
-        "ipv6": "2606:4700:110:88d7:db6d:f4ca:114a:1a11",
-    },
-    {
-        "name": "MASQUE-04",
-        "server": "162.159.198.126",
-        "port": 443,
-        "sni": "repo.steampowered.com",
-        "private_key": "MHcCAQEEIK+pLLvBNNV366AIXqqoga8KGEOqua8+0mBB1mSzRb7EoAoGCCqGSM49AwEHoUQDQgAEF5WW5QFXDf8Uato4niqZsUAF9kqItM79F2tyeY6+S02d63toZ0TwTERdquYKsgNPbf/NZPtZ5Gpx1CZsS/07jg==",
-        "ip": "172.16.0.2",
-        "ipv6": "2606:4700:110:88d7:db6d:f4ca:114a:1a11",
-    },
+MASQUE_ENDPOINTS = [
+    {"name": "MASQUE-01", "server": "162.159.198.26", "port": 8095},
+    {"name": "MASQUE-02", "server": "162.159.198.43", "port": 1701},
+    {"name": "MASQUE-03", "server": "162.159.198.169", "port": 4443},
+    {"name": "MASQUE-04", "server": "162.159.198.232", "port": 443},
 ]
-MASQUE_PROXY_NAMES = [c["name"] for c in MASQUE_CONFIGS]
+NUM_MASQUE_ACCOUNTS = int(os.environ.get("NUM_MASQUE_ACCOUNTS", 2))
+MASQUE_PROXY_NAMES = [c["name"] for c in MASQUE_ENDPOINTS]
+
+MASQUE_SNI_POOL = [
+    "www.cloudflare.com",
+    "repo.steampowered.com",
+    "profile.activision.com",
+    "cdnjs.cloudflare.com",
+    "speed.cloudflare.com",
+    "www.microsoft.com",
+    "www.speedtest.net",
+    "www.deepseek.com",
+    "www.oracle.com",
+    "cloudflare.dev",
+    "www.apple.com",
+    "www.bing.com",
+    "www.kimi.ai",
+    "dynu.com",
+    "visa.com",
+    "www.hku.hk",
+    "www.visa.cn",
+    "www.mit.edu",
+    "www.ox.ac.uk",
+    "www.um.edu.mo",
+    "www.ntu.edu.sg",
+    "www.harvard.edu",
+    "www.stanford.edu",
+    "cdn.jsdelivr.net",
+    "store.steampowered.com",
+    "zt-masque.cloudflareclient.com",
+    "consumer-masque.cloudflareclient.com",
+]
 
 logging.basicConfig(
     level=logging.INFO,
@@ -265,7 +265,52 @@ def bind_keys(key_type):
         sys.exit(1)
 
 
-ipv4_prefixes = ["8.6.112.", "162.159.195.", "188.114.96.", "188.114.97."]
+
+def generate_masque_keypair():
+    key = ec.generate_private_key(ec.SECP256R1())
+    private_b64 = byte_to_base64(
+        key.private_bytes(
+            encoding=serialization.Encoding.DER,
+            format=serialization.PrivateFormat.TraditionalOpenSSL,
+            encryption_algorithm=serialization.NoEncryption(),
+        )
+    )
+    public_b64 = byte_to_base64(
+        key.public_key().public_bytes(
+            encoding=serialization.Encoding.DER,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+    )
+    return private_b64, public_b64
+
+
+def register_masque_account():
+    private_b64, public_b64 = generate_masque_keypair()
+    result = register_key_on_CF(public_b64)
+    if not result or result.status_code != 200:
+        logger.error(f"MASQUE registration failed: {result.status_code if result else 'N/A'}")
+        sys.exit(1)
+    addresses = result.json().get("config", {}).get("interface", {}).get("addresses", {})
+    v4 = addresses.get("v4")
+    v6 = addresses.get("v6")
+    if not v4 or not v6:
+        logger.error("MASQUE registration response missing interface addresses.")
+        sys.exit(1)
+    return {"private_key": private_b64, "ip": v4, "ipv6": v6}
+
+
+def build_masque_configs():
+    accounts = [register_masque_account() for _ in range(NUM_MASQUE_ACCOUNTS)]
+    per_account = len(MASQUE_ENDPOINTS) // NUM_MASQUE_ACCOUNTS
+    snis = random.sample(MASQUE_SNI_POOL, len(MASQUE_ENDPOINTS))
+    configs = []
+    for i, endpoint in enumerate(MASQUE_ENDPOINTS):
+        account = accounts[min(i // per_account, NUM_MASQUE_ACCOUNTS - 1)]
+        configs.append({**endpoint, **account, "sni": snis[i]})
+        logger.info(f"MASQUE config {endpoint['name']}: {endpoint['server']}:{endpoint['port']} sni={snis[i]}")
+    return configs
+
+ipv4_prefixes = ["8.6.112.", "8.34.70.", "162.159.195.", "188.114.96.", "188.114.97."]
 
 ports_str = os.environ.get(
     "AVAILABLE_PORTS",
@@ -292,6 +337,7 @@ def build_proxies_block(
     reserved_entry,
     v4_entry,
     v6_entry,
+    masque_configs,
 ):
     lines = []
 
@@ -364,7 +410,7 @@ def build_proxies_block(
         lines.append(f"    dialer-proxy: {DIALER_PROXY_BASE_NAME}-{tag}")
         lines.append("")
 
-    for cfg in MASQUE_CONFIGS:
+    for cfg in masque_configs:
         lines.append(f"  - name: {cfg['name']}")
         lines.append("    <<: *masque-common")
         lines.append(f"    private-key: {cfg['private_key']}")
@@ -379,27 +425,20 @@ def build_proxies_block(
 
 
 def build_proxy_groups_block(dialer_names, entry_names):
-    all_proxies = (
-        [MASQUE_URL_TEST_GROUP_NAME, ENTRY_URL_TEST_GROUP_NAME]
-        + entry_names
-        + MASQUE_PROXY_NAMES
-        + ["DIRECT"]
-    )
-
     lines = ["proxy-groups:"]
 
     lines.append(f"  - name: {MAIN_SELECTOR_GROUP_NAME}")
     lines.append("    type: select")
-    lines.append("    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/cf.svg")
+    lines.append("    include-all: true")
+    lines.append("    exclude-filter: DIALER")
     lines.append("    proxies:")
-    for p in all_proxies:
+    for p in [MASQUE_URL_TEST_GROUP_NAME, ENTRY_URL_TEST_GROUP_NAME, "DIRECT"]:
         lines.append(f"      - {p}")
     lines.append("")
 
     lines.append(f"  - name: {DIALER_URL_TEST_GROUP_NAME}")
     lines.append("    type: url-test")
     lines.append("    url: https://www.gstatic.com/generate_204")
-    lines.append("    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/ir.svg")
     lines.append("    interval: 180")
     lines.append("    tolerance: 50")
     lines.append("    proxies:")
@@ -410,7 +449,6 @@ def build_proxy_groups_block(dialer_names, entry_names):
     lines.append(f"  - name: {ENTRY_URL_TEST_GROUP_NAME}")
     lines.append("    type: url-test")
     lines.append("    url: https://www.gstatic.com/generate_204")
-    lines.append("    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/eu.svg")
     lines.append("    interval: 180")
     lines.append("    tolerance: 50")
     lines.append("    proxies:")
@@ -461,6 +499,8 @@ def main():
         dialer_names.append(f"{DIALER_PROXY_BASE_NAME}-{tag}")
         entry_names.append(f"{ENTRY_PROXY_BASE_NAME}-{tag}")
 
+    masque_configs = build_masque_configs()
+
     proxies_block = build_proxies_block(
         pairs,
         priv_dialer,
@@ -471,6 +511,7 @@ def main():
         reserved_entry,
         v4_entry,
         v6_entry,
+        masque_configs,
     )
     groups_block = build_proxy_groups_block(dialer_names, entry_names)
 
@@ -486,7 +527,7 @@ def main():
         generation_time = datetime.datetime.now().isoformat()
         with open(OUTPUT_YAML_FILENAME, "w", encoding="utf-8") as f:
             f.write(
-                "# Generated configs for clash-meta with WireGuard proxies that have amnezia v2 parameters.\n"
+                "# Generated configs for clash-meta with Cloudflare MASQUE & WireGuard proxies that have amnezia v2 parameters.\n"
             )
             f.write(f"# Time is: {generation_time}\n\n")
             f.write(output)
