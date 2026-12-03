@@ -265,7 +265,6 @@ def bind_keys(key_type):
         sys.exit(1)
 
 
-
 def generate_masque_keypair():
     key = ec.generate_private_key(ec.SECP256R1())
     private_b64 = byte_to_base64(
@@ -288,9 +287,13 @@ def register_masque_account():
     private_b64, public_b64 = generate_masque_keypair()
     result = register_key_on_CF(public_b64)
     if not result or result.status_code != 200:
-        logger.error(f"MASQUE registration failed: {result.status_code if result else 'N/A'}")
+        logger.error(
+            f"MASQUE registration failed: {result.status_code if result else 'N/A'}"
+        )
         sys.exit(1)
-    addresses = result.json().get("config", {}).get("interface", {}).get("addresses", {})
+    addresses = (
+        result.json().get("config", {}).get("interface", {}).get("addresses", {})
+    )
     v4 = addresses.get("v4")
     v6 = addresses.get("v6")
     if not v4 or not v6:
@@ -307,8 +310,11 @@ def build_masque_configs():
     for i, endpoint in enumerate(MASQUE_ENDPOINTS):
         account = accounts[min(i // per_account, NUM_MASQUE_ACCOUNTS - 1)]
         configs.append({**endpoint, **account, "sni": snis[i]})
-        logger.info(f"MASQUE config {endpoint['name']}: {endpoint['server']}:{endpoint['port']} sni={snis[i]}")
+        logger.info(
+            f"MASQUE config {endpoint['name']}: {endpoint['server']}:{endpoint['port']} sni={snis[i]}"
+        )
     return configs
+
 
 ipv4_prefixes = ["8.6.112.", "8.34.70.", "162.159.195.", "188.114.96.", "188.114.97."]
 
