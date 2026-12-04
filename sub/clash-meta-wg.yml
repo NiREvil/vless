@@ -1,5 +1,5 @@
-# Generated configs for clash-meta with WireGuard proxies that have amnezia v2 parameters.
-# Time is: 2026-12-03T04:37:03.084710
+# Generated configs for clash-meta with Cloudflare MASQUE & WireGuard proxies that have amnezia v2 parameters.
+# Time is: 2026-12-04T05:44:42.884534
 
 mixed-port: 7890
 ipv6: true
@@ -57,14 +57,14 @@ tun:
 warp-dialer-common: &warp-dialer-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e3b:1d3e:ae6:3cb8:fbe5/128
+  ipv6: 2606:4700:110:84f5:f9f3:4c9d:7697:54/128
   ip-version: ipv4
-  private-key: aNd0WdKLgCGEyO4AkziVEbzPL0KVqxQI7S9JsEmHdmM=
+  private-key: WIYQx/Y7Osddul8dEUBzE/YImOI2mRTq2FXnnh5RRV4=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: Yun3
+  reserved: foTa
   udp: true
   mtu: 1280
   amnezia-wg-option:
@@ -75,14 +75,14 @@ warp-dialer-common: &warp-dialer-common
 warp-entry-common: &warp-entry-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8eb0:4fdc:a710:defb:f453/128
+  ipv6: 2606:4700:110:8799:2107:1a77:eaec:2a98/128
   ip-version: ipv4
-  private-key: cEp3LZ4qsILgwBP2S5yH9GaVtfgzfjFeZzmLcFqLukg=
+  private-key: eGgl+/QCpleNMxZMEUHhIsgq1mWZ1hiMX53zIuqK3WY=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: Yox3
+  reserved: 8ue1
   udp: true
   mtu: 1280
 
@@ -102,8 +102,8 @@ masque-common: &masque-common
 proxies:
   - name: IR-DIALER-01
     <<: *warp-dialer-common
-    server: 188.114.97.185
-    port: 1070
+    server: 188.114.96.23
+    port: 939
 
   - name: EU-ENTRY-01
     <<: *warp-entry-common
@@ -113,8 +113,8 @@ proxies:
 
   - name: IR-DIALER-02
     <<: *warp-dialer-common
-    server: 162.159.195.232
-    port: 1180
+    server: 162.159.195.147
+    port: 5956
 
   - name: EU-ENTRY-02
     <<: *warp-entry-common
@@ -124,8 +124,8 @@ proxies:
 
   - name: IR-DIALER-03
     <<: *warp-dialer-common
-    server: 162.159.195.53
-    port: 1002
+    server: 8.34.70.79
+    port: 8742
 
   - name: EU-ENTRY-03
     <<: *warp-entry-common
@@ -135,8 +135,8 @@ proxies:
 
   - name: IR-DIALER-04
     <<: *warp-dialer-common
-    server: 188.114.97.85
-    port: 2506
+    server: 162.159.195.87
+    port: 4198
 
   - name: EU-ENTRY-04
     <<: *warp-entry-common
@@ -146,8 +146,8 @@ proxies:
 
   - name: IR-DIALER-05
     <<: *warp-dialer-common
-    server: 188.114.97.13
-    port: 880
+    server: 188.114.97.2
+    port: 8854
 
   - name: EU-ENTRY-05
     <<: *warp-entry-common
@@ -157,62 +157,53 @@ proxies:
 
   - name: MASQUE-01
     <<: *masque-common
-    private-key: MHcCAQEEIEH+0J3SjeA8/nWSIWAT+z37prtg/dCCFyZFaZxh+eKYoAoGCCqGSM49AwEHoUQDQgAEsROcukB88dfTeTyj9EgLk2LMviMrg0Ell0Z7tjz78c4RQn3p4rdI1OLAGXKMix+MPdMrX5SYaEpjwJPkocH0Cg==
+    private-key: MHcCAQEEIJuKD4NRXAtaSfaxVp8uuAflOISm0Yd3o2TsNqsrCkRsoAoGCCqGSM49AwEHoUQDQgAEtnEnpeSOtP9VYrxSkAazG5FMUU4wpSyCMEARU8HYIOLHIHrfzodMg2OGFVphVH7a+i8PIbfd3yHlHKFqOqpACQ==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8904:8bf8:d2b9:f16:1f66
-    server: 162.159.198.90
-    port: 500
-    sni: www.cloudflare.com
+    ipv6: 2606:4700:110:88e9:35ee:45b2:adef:dff4
+    server: 162.159.198.26
+    port: 8095
+    sni: www.hku.hk
 
   - name: MASQUE-02
     <<: *masque-common
-    private-key: MHcCAQEEIEH+0J3SjeA8/nWSIWAT+z37prtg/dCCFyZFaZxh+eKYoAoGCCqGSM49AwEHoUQDQgAEsROcukB88dfTeTyj9EgLk2LMviMrg0Ell0Z7tjz78c4RQn3p4rdI1OLAGXKMix+MPdMrX5SYaEpjwJPkocH0Cg==
+    private-key: MHcCAQEEIJuKD4NRXAtaSfaxVp8uuAflOISm0Yd3o2TsNqsrCkRsoAoGCCqGSM49AwEHoUQDQgAEtnEnpeSOtP9VYrxSkAazG5FMUU4wpSyCMEARU8HYIOLHIHrfzodMg2OGFVphVH7a+i8PIbfd3yHlHKFqOqpACQ==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8904:8bf8:d2b9:f16:1f66
-    server: 162.159.198.171
-    port: 443
-    sni: profile.activision.com
+    ipv6: 2606:4700:110:88e9:35ee:45b2:adef:dff4
+    server: 162.159.198.43
+    port: 1701
+    sni: www.oracle.com
 
   - name: MASQUE-03
     <<: *masque-common
-    private-key: MHcCAQEEIK+pLLvBNNV366AIXqqoga8KGEOqua8+0mBB1mSzRb7EoAoGCCqGSM49AwEHoUQDQgAEF5WW5QFXDf8Uato4niqZsUAF9kqItM79F2tyeY6+S02d63toZ0TwTERdquYKsgNPbf/NZPtZ5Gpx1CZsS/07jg==
+    private-key: MHcCAQEEIJD/F3Syb7+NkBLR9e7CBKCnENJuIMkzGwInyL25HI3OoAoGCCqGSM49AwEHoUQDQgAEpk9kwTlJ9fYCAasyjbDj0W/6L2DKDs4eahzYRa3S9Wt8bLyaURsNFZGGFlgXjLEY9F1cnuUuba4wsy0hKphn9Q==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:88d7:db6d:f4ca:114a:1a11
-    server: 162.159.198.17
+    ipv6: 2606:4700:110:8cc6:380e:db0c:e4e2:de1d
+    server: 162.159.198.169
     port: 4443
-    sni: tgju.org
+    sni: store.steampowered.com
 
   - name: MASQUE-04
     <<: *masque-common
-    private-key: MHcCAQEEIK+pLLvBNNV366AIXqqoga8KGEOqua8+0mBB1mSzRb7EoAoGCCqGSM49AwEHoUQDQgAEF5WW5QFXDf8Uato4niqZsUAF9kqItM79F2tyeY6+S02d63toZ0TwTERdquYKsgNPbf/NZPtZ5Gpx1CZsS/07jg==
+    private-key: MHcCAQEEIJD/F3Syb7+NkBLR9e7CBKCnENJuIMkzGwInyL25HI3OoAoGCCqGSM49AwEHoUQDQgAEpk9kwTlJ9fYCAasyjbDj0W/6L2DKDs4eahzYRa3S9Wt8bLyaURsNFZGGFlgXjLEY9F1cnuUuba4wsy0hKphn9Q==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:88d7:db6d:f4ca:114a:1a11
-    server: 162.159.198.126
+    ipv6: 2606:4700:110:8cc6:380e:db0c:e4e2:de1d
+    server: 162.159.198.232
     port: 443
-    sni: repo.steampowered.com
+    sni: cdn.jsdelivr.net
 
 proxy-groups:
   - name: ⚪PROXIES
     type: select
-    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/cf.svg
+    include-all: true
+    exclude-filter: DIALER
     proxies:
-      - AUTO-MASQUE
+      - 🎭AUTO-MASQUE
       - 🇪🇺AUTO-EU-ENTRY
-      - EU-ENTRY-01
-      - EU-ENTRY-02
-      - EU-ENTRY-03
-      - EU-ENTRY-04
-      - EU-ENTRY-05
-      - MASQUE-01
-      - MASQUE-02
-      - MASQUE-03
-      - MASQUE-04
       - DIRECT
 
   - name: 🇮🇷AUTO-IR-DIALER
     type: url-test
     url: https://www.gstatic.com/generate_204
-    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/ir.svg
     interval: 180
     tolerance: 50
     proxies:
@@ -225,7 +216,6 @@ proxy-groups:
   - name: 🇪🇺AUTO-EU-ENTRY
     type: url-test
     url: https://www.gstatic.com/generate_204
-    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/eu.svg
     interval: 180
     tolerance: 50
     proxies:
@@ -235,7 +225,7 @@ proxy-groups:
       - EU-ENTRY-04
       - EU-ENTRY-05
 
-  - name: AUTO-MASQUE
+  - name: 🎭AUTO-MASQUE
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 180
