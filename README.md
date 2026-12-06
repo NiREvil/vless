@@ -594,6 +594,8 @@ https://raw.githubusercontent.com/EEvanescence/4Diana/main/By-protocol/ss.txt
 
 https://raw.githubusercontent.com/EEvanescence/4Diana/main/By-protocol/cloudflare.txt
 
+https://shadows-back.pages.dev/all
+
 https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.txt
 
 https://raw.githubusercontent.com/patterniha/Free-Configs/main/configs.txt [[PT?]]
@@ -2215,6 +2217,8 @@ vpn://eyJjb25maWdfdmVyc2lvbiI6IDEuMCwgImFwaV9lbmRwb2ludCI6ICJodHRwczovL2FiYjZkYz
 <br/>
 
 https://raw.githubusercontent.com/EEvanescence/4Diana/main/Clash.yaml [[EV?]]
+
+https://shadows-back.pages.dev/clash
 
 https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml [[RD?]]
 
