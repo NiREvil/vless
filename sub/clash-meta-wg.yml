@@ -1,5 +1,5 @@
 # Generated configs for clash-meta with Cloudflare MASQUE & WireGuard proxies that have amnezia v2 parameters.
-# Time is: 2026-12-06T14:11:51.185306
+# Time is: 2026-12-07T16:41:04.273471
 
 mixed-port: 7890
 ipv6: true
@@ -57,14 +57,14 @@ tun:
 warp-dialer-common: &warp-dialer-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8508:7af:c3fd:7a56:a346/128
+  ipv6: 2606:4700:110:824f:822c:be60:1736:888d/128
   ip-version: ipv4
-  private-key: +NCVZP/UnOuXWlI+wUanLXj+Y16Vlud02xj4QDwDDEY=
+  private-key: WH+9/YO43L8G+nykN1P34wamRL/jPjPqtBFC0pb2M3Y=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: mmbz
+  reserved: TCHY
   udp: true
   mtu: 1280
   amnezia-wg-option:
@@ -75,14 +75,14 @@ warp-dialer-common: &warp-dialer-common
 warp-entry-common: &warp-entry-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8dda:8a0e:b108:d0b3:8212/128
+  ipv6: 2606:4700:110:8b6e:521a:d043:a2c7:f9ea/128
   ip-version: ipv4
-  private-key: sMCHXezZaD/1Z3Zoe7pHtUucpaIHkn08fwjb4Mv0LGQ=
+  private-key: +MuRWIdMlq3UbVawRvNRBMcoUd2nRZQBt/hvDRnd2Uc=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: Hbbg
+  reserved: MqKi
   udp: true
   mtu: 1280
 
@@ -102,8 +102,8 @@ masque-common: &masque-common
 proxies:
   - name: IR-DIALER-01
     <<: *warp-dialer-common
-    server: 8.6.112.184
-    port: 1074
+    server: 8.34.70.162
+    port: 7152
 
   - name: EU-ENTRY-01
     <<: *warp-entry-common
@@ -113,8 +113,8 @@ proxies:
 
   - name: IR-DIALER-02
     <<: *warp-dialer-common
-    server: 8.6.112.242
-    port: 500
+    server: 188.114.96.237
+    port: 968
 
   - name: EU-ENTRY-02
     <<: *warp-entry-common
@@ -124,8 +124,8 @@ proxies:
 
   - name: IR-DIALER-03
     <<: *warp-dialer-common
-    server: 188.114.96.34
-    port: 939
+    server: 8.6.112.71
+    port: 4198
 
   - name: EU-ENTRY-03
     <<: *warp-entry-common
@@ -135,8 +135,8 @@ proxies:
 
   - name: IR-DIALER-04
     <<: *warp-dialer-common
-    server: 188.114.97.169
-    port: 7559
+    server: 8.34.70.17
+    port: 864
 
   - name: EU-ENTRY-04
     <<: *warp-entry-common
@@ -146,8 +146,8 @@ proxies:
 
   - name: IR-DIALER-05
     <<: *warp-dialer-common
-    server: 188.114.97.87
-    port: 878
+    server: 162.159.195.49
+    port: 3138
 
   - name: EU-ENTRY-05
     <<: *warp-entry-common
@@ -157,39 +157,39 @@ proxies:
 
   - name: MASQUE-01
     <<: *masque-common
-    private-key: MHcCAQEEILN0ZvhBs7TtU/fcm66IFTJY6gfP9S5CUZ0rruqKm0H0oAoGCCqGSM49AwEHoUQDQgAE7P4LlqcSexdGbpvdaxR6Z5UMIfXs+uGlz+5bt2zoqq8iAh+ZE4AFBJEplMEX/seIwKfyIxFc0y0lssZekn59UA==
+    private-key: MHcCAQEEIATMwEpeFS9FS1qHZuImW1fNBickhULc4RGx8iR+AHbDoAoGCCqGSM49AwEHoUQDQgAEPKQHgbFRXu94b0GIhanTeoqAW9pvA7uezapqZLc7H3B4S1RW1o6/L1cSFI8xEbVY9nfrOz6YskTaAcLd0eIEGA==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:88b2:8782:1e4b:b8cc:4d8a
+    ipv6: 2606:4700:110:8838:f6e3:3f63:1d9c:a5c1
     server: 162.159.198.26
     port: 8095
-    sni: www.oracle.com
+    sni: www.um.edu.mo
 
   - name: MASQUE-02
     <<: *masque-common
-    private-key: MHcCAQEEILN0ZvhBs7TtU/fcm66IFTJY6gfP9S5CUZ0rruqKm0H0oAoGCCqGSM49AwEHoUQDQgAE7P4LlqcSexdGbpvdaxR6Z5UMIfXs+uGlz+5bt2zoqq8iAh+ZE4AFBJEplMEX/seIwKfyIxFc0y0lssZekn59UA==
+    private-key: MHcCAQEEIATMwEpeFS9FS1qHZuImW1fNBickhULc4RGx8iR+AHbDoAoGCCqGSM49AwEHoUQDQgAEPKQHgbFRXu94b0GIhanTeoqAW9pvA7uezapqZLc7H3B4S1RW1o6/L1cSFI8xEbVY9nfrOz6YskTaAcLd0eIEGA==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:88b2:8782:1e4b:b8cc:4d8a
+    ipv6: 2606:4700:110:8838:f6e3:3f63:1d9c:a5c1
     server: 162.159.198.43
     port: 1701
-    sni: dynu.com
+    sni: www.microsoft.com
 
   - name: MASQUE-03
     <<: *masque-common
-    private-key: MHcCAQEEIGqmSNzYFkrCQf3h4VtW2mJMrEAGnEq4ZuKRDNnoHNAGoAoGCCqGSM49AwEHoUQDQgAEqwt1eh4q9HO1huMYMo/qSUK98so3/P6H/f0fckA9kyc5xTlsmamIED+Ruif4bk7B4yoVjdmXnsEXi7z7fBA9HQ==
+    private-key: MHcCAQEEINl/8/tkDLMTM/Do0jC/92+5b0Xz/zQ9sWJArQqn+2zOoAoGCCqGSM49AwEHoUQDQgAEszpIWxjyrxDCUNWX/dkcS/PjoMEFdUCsnF4AD4DCSwsNToc1ZTmqOBqeTaCY65S25KFO7c1Zk9jc8Zh6r4wttQ==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8cfa:dd83:cc2:85f:1dc5
+    ipv6: 2606:4700:110:87ff:53ec:b2a0:daf8:5fbb
     server: 162.159.198.169
     port: 4443
-    sni: profile.activision.com
+    sni: www.speedtest.net
 
   - name: MASQUE-04
     <<: *masque-common
-    private-key: MHcCAQEEIGqmSNzYFkrCQf3h4VtW2mJMrEAGnEq4ZuKRDNnoHNAGoAoGCCqGSM49AwEHoUQDQgAEqwt1eh4q9HO1huMYMo/qSUK98so3/P6H/f0fckA9kyc5xTlsmamIED+Ruif4bk7B4yoVjdmXnsEXi7z7fBA9HQ==
+    private-key: MHcCAQEEINl/8/tkDLMTM/Do0jC/92+5b0Xz/zQ9sWJArQqn+2zOoAoGCCqGSM49AwEHoUQDQgAEszpIWxjyrxDCUNWX/dkcS/PjoMEFdUCsnF4AD4DCSwsNToc1ZTmqOBqeTaCY65S25KFO7c1Zk9jc8Zh6r4wttQ==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8cfa:dd83:cc2:85f:1dc5
+    ipv6: 2606:4700:110:87ff:53ec:b2a0:daf8:5fbb
     server: 162.159.198.232
     port: 443
-    sni: zt-masque.cloudflareclient.com
+    sni: www.ntu.edu.sg
 
 proxy-groups:
   - name: ⚪PROXIES
