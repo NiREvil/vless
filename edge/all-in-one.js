@@ -23,6 +23,7 @@
  */
  
 const DEFAULT_SUBSCRIPTION_URLS = [
+  'https://raw.githubusercontent.com/EEvanescence/4Diana/main/By-protocol/hy2.txt',
   'https://raw.githubusercontent.com/teknovpnhub/v2ray-subscription/refs/heads/main/servers.txt',
   'https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt',
   'https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/Reality',
@@ -30,7 +31,7 @@ const DEFAULT_SUBSCRIPTION_URLS = [
   'https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output_iran/iran_top100_checked.txt',
   'https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS%2BAll_RUS.txt',
   'https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.txt',
-  'https://sub.forcerun-panel.workers.dev/55e2a7eb-b802-4ba4-ba0b-d50ae42a9b02',
+  'https://raw.githubusercontent.com/SeyedNG/proxy/refs/heads/main/configs/proxy_configs_tested.txt',
 ];
 
 const FETCH_TIMEOUT_MS = 15000;
@@ -46,7 +47,7 @@ const MAX_DECODE_ROUNDS = 3;
 const DISPLAY_TOTAL_BYTES = 100 * 1024 * 1024 * 1024;
 const DISPLAY_EXPIRE_DAYS = 90;
 
-const CONFIG_LINE_REGEX = /^(vless|vmess|trojan|ss|hy2|hysteria2?|tuic):///i;
+const CONFIG_LINE_REGEX = /^(vless|vmess|trojan|ss|hy2|hysteria2?|tuic):\/\//i;
 const CONFIG_ANYWHERE_REGEX = /(vless|vmess|trojan|ss|hy2|hysteria2?|tuic):\/\//i;
 
 // Params whose values are case-insensitive. Everything else (e.g. `pbk` in
@@ -64,7 +65,7 @@ async function fetchWithTimeout(url, timeout = FETCH_TIMEOUT_MS) {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36',
         Accept: 'text/plain, */*',
         'Cache-Control': 'no-cache',
       },

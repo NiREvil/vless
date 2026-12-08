@@ -4,7 +4,7 @@ import { connect } from 'cloudflare:sockets';
 let userID = '00dc6dd8-885d-42f6-9c17-2e88bab84360';
 
 // Find proxyIP : https://github.com/NiREvil/vless/blob/main/sub/ProxyIP.md
-const proxyIPs = ['nima.nscl.ir'];// can using more than once: ['IP1', 'IP2', 'IP3', 'IP4']
+const proxyIPs = ['di.nscl.ir'];// can using more than once: ['IP1', 'IP2', 'IP3', 'IP4']
 let proxyIP = proxyIPs[Math.floor(Math.random() * proxyIPs.length)];
 
 let dohURL = 'https://sky.rethinkdns.com/1:-Pf_____9_8A_AMAIgE8kMABVDDmKOHTAKg='; // OR use https://dns.adguard-dns.com/dns-query  OR  https://sky.rethinkdns.com/1:-Pf_____9_8A_AMAIgE8kMABVDDmKOHTAKg=  OR  https://8.8.8.8/dns-query OR https://cloudflare-dns.com/dns-query
