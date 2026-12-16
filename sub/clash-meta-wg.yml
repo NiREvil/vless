@@ -1,5 +1,5 @@
 # Generated configs for clash-meta with Cloudflare MASQUE & WireGuard proxies that have amnezia v2 parameters.
-# Time is: 2026-12-16T00:57:49.028342
+# Time is: 2026-12-16T15:52:21.675552
 
 mixed-port: 7890
 ipv6: true
@@ -57,14 +57,14 @@ tun:
 warp-dialer-common: &warp-dialer-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:828f:e2f7:3dd6:f9c2:e21c/128
+  ipv6: 2606:4700:110:86ab:bb62:8832:e39a:4b7c/128
   ip-version: ipv4
-  private-key: sBNhl6CYs6H4ymmomXvXJyH4khtQjD6dWnhAyFZGNUk=
+  private-key: kKUOKsaGROmKBP6MFI+/GvE06u+unMvvzUohqh1cIFc=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: NxPB
+  reserved: Yk8K
   udp: true
   mtu: 1280
   amnezia-wg-option:
@@ -75,14 +75,14 @@ warp-dialer-common: &warp-dialer-common
 warp-entry-common: &warp-entry-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8d14:929d:17d7:c1ec:c5d0/128
+  ipv6: 2606:4700:110:84d3:ffc3:cda1:5101:687/128
   ip-version: ipv4
-  private-key: +JH+x9UFImPeM7FRseG5SjgDiFBnEyAeBFqa6it0Nns=
+  private-key: MLBsWkX5odZLurzF/a1oYd/5QefPCUxGiCSzKpiAekE=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: zbva
+  reserved: qmfN
   udp: true
   mtu: 1280
 
@@ -102,8 +102,8 @@ masque-common: &masque-common
 proxies:
   - name: IR-DIALER-01
     <<: *warp-dialer-common
-    server: 162.159.195.71
-    port: 1843
+    server: 188.114.97.87
+    port: 8854
 
   - name: EU-ENTRY-01
     <<: *warp-entry-common
@@ -113,8 +113,8 @@ proxies:
 
   - name: IR-DIALER-02
     <<: *warp-dialer-common
-    server: 8.34.70.55
-    port: 942
+    server: 188.114.97.77
+    port: 4233
 
   - name: EU-ENTRY-02
     <<: *warp-entry-common
@@ -124,8 +124,8 @@ proxies:
 
   - name: IR-DIALER-03
     <<: *warp-dialer-common
-    server: 188.114.96.10
-    port: 8319
+    server: 8.34.70.198
+    port: 894
 
   - name: EU-ENTRY-03
     <<: *warp-entry-common
@@ -135,8 +135,8 @@ proxies:
 
   - name: IR-DIALER-04
     <<: *warp-dialer-common
-    server: 188.114.97.101
-    port: 3476
+    server: 162.159.195.254
+    port: 1014
 
   - name: EU-ENTRY-04
     <<: *warp-entry-common
@@ -146,8 +146,8 @@ proxies:
 
   - name: IR-DIALER-05
     <<: *warp-dialer-common
-    server: 162.159.195.116
-    port: 880
+    server: 8.34.70.134
+    port: 2371
 
   - name: EU-ENTRY-05
     <<: *warp-entry-common
@@ -157,39 +157,39 @@ proxies:
 
   - name: MASQUE-01
     <<: *masque-common
-    private-key: MHcCAQEEIBMTTMTuST/lcMFknv0PzKQEEVyuxutsfRHVPXVSOXbooAoGCCqGSM49AwEHoUQDQgAEYYqftcuB9O1pTUTMnU9qrNQCLziOG8/xMCmBwOENHdjfc3scB2+VGeqs2OFDotlF5roRQE81UQH60disIDvicw==
+    private-key: MHcCAQEEIKKq2IP15GhVDYzuw8qXo/Bc2/MnqDbqfEZVlcxOzu8hoAoGCCqGSM49AwEHoUQDQgAE2uE05egeCFzAalrPrpHQhStXkPH3Wy66/SaaGRWG7yJ1d/Opbkbyl3UURe8tiMZ8s0BiuUE/Q4VdtgI7s/moKA==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:82da:cd36:de6e:78fd:ec84
+    ipv6: 2606:4700:110:8f86:5660:fcf2:de4f:89c9
     server: 162.159.198.26
     port: 8095
-    sni: store.steampowered.com
+    sni: www.visa.cn
 
   - name: MASQUE-02
     <<: *masque-common
-    private-key: MHcCAQEEIBMTTMTuST/lcMFknv0PzKQEEVyuxutsfRHVPXVSOXbooAoGCCqGSM49AwEHoUQDQgAEYYqftcuB9O1pTUTMnU9qrNQCLziOG8/xMCmBwOENHdjfc3scB2+VGeqs2OFDotlF5roRQE81UQH60disIDvicw==
+    private-key: MHcCAQEEIKKq2IP15GhVDYzuw8qXo/Bc2/MnqDbqfEZVlcxOzu8hoAoGCCqGSM49AwEHoUQDQgAE2uE05egeCFzAalrPrpHQhStXkPH3Wy66/SaaGRWG7yJ1d/Opbkbyl3UURe8tiMZ8s0BiuUE/Q4VdtgI7s/moKA==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:82da:cd36:de6e:78fd:ec84
+    ipv6: 2606:4700:110:8f86:5660:fcf2:de4f:89c9
     server: 162.159.198.43
     port: 1701
-    sni: www.microsoft.com
+    sni: www.speedtest.net
 
   - name: MASQUE-03
     <<: *masque-common
-    private-key: MHcCAQEEIM5Bm+uQ+1AugPOy9RUT3zXUejHZIEqZRnDv0RfNILMLoAoGCCqGSM49AwEHoUQDQgAE3HBaYswobDWmDF5KRdxO4DbJMOVoX7rngudg5ZdaMY0s41mOPNlSGldXa6cNbIary+Jv9fAtsn1aJ4QT/m4ASg==
+    private-key: MHcCAQEEIFfrvmjYmZXvm+074H1wzhF4JYIR7x0PY50D/fuCBsuyoAoGCCqGSM49AwEHoUQDQgAEDKLq3BeVOUi9su1IS+APkLLTkgMb6W6OiQP2huhQnRZbv2IatqG9ON4JhxGGz8pP7WzTDB5E/88CvVyup5PABQ==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:867d:f1dc:5dba:fd48:5cf
+    ipv6: 2606:4700:110:847f:995b:49e2:8b88:238e
     server: 162.159.198.169
     port: 4443
-    sni: dynu.com
+    sni: repo.steampowered.com
 
   - name: MASQUE-04
     <<: *masque-common
-    private-key: MHcCAQEEIM5Bm+uQ+1AugPOy9RUT3zXUejHZIEqZRnDv0RfNILMLoAoGCCqGSM49AwEHoUQDQgAE3HBaYswobDWmDF5KRdxO4DbJMOVoX7rngudg5ZdaMY0s41mOPNlSGldXa6cNbIary+Jv9fAtsn1aJ4QT/m4ASg==
+    private-key: MHcCAQEEIFfrvmjYmZXvm+074H1wzhF4JYIR7x0PY50D/fuCBsuyoAoGCCqGSM49AwEHoUQDQgAEDKLq3BeVOUi9su1IS+APkLLTkgMb6W6OiQP2huhQnRZbv2IatqG9ON4JhxGGz8pP7WzTDB5E/88CvVyup5PABQ==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:867d:f1dc:5dba:fd48:5cf
+    ipv6: 2606:4700:110:847f:995b:49e2:8b88:238e
     server: 162.159.198.232
     port: 443
-    sni: repo.steampowered.com
+    sni: visa.com
 
 proxy-groups:
   - name: ⚪PROXIES
