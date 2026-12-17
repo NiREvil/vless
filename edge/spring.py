@@ -107,7 +107,9 @@ def should_retry(exception):
 def register_key_on_cf(public_key_b64):
     url = "https://api.cloudflareclient.com/v0a4005/reg"
     install_id = base64.b64encode(os.urandom(12)).decode("utf-8")
-    fcm_token = f"{install_id}:APA91b{base64.b64encode(os.urandom(138)).decode('utf-8')}"
+    fcm_token = (
+        f"{install_id}:APA91b{base64.b64encode(os.urandom(138)).decode('utf-8')}"
+    )
     body = {
         "key": public_key_b64,
         "install_id": install_id,
