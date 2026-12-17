@@ -9,7 +9,10 @@
       },
       {
         "server": "proxy-dns",
-        "source_ip_cidr": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"]
+        "source_ip_cidr": [
+          "172.19.0.1/30",
+          "fdfe:dcba:9876::1/126"
+        ]
       },
       {
         "clash_mode": "Direct",
@@ -42,39 +45,59 @@
   },
   "endpoints": [
     {
-      "address": ["172.16.0.2/32", "2606:4700:110:8155:fbc6:79c2:a4da:d1e7/128"],
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:8155:fbc6:79c2:a4da:d1e7/128"
+      ],
       "detour": "direct",
       "mtu": 1300,
       "peers": [
         {
-          "address": "188.114.97.205",
-          "allowed_ips": ["0.0.0.0/0", "::/0"],
+          "address": "8.6.112.175",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
           "persistent_keepalive_interval": 25,
-          "port": 3138,
+          "port": 4198,
           "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
-          "reserved": [34, 103, 24]
+          "reserved": [
+            204,
+            210,
+            141
+          ]
         }
       ],
-      "private_key": "mCRV/kYd7R8KEHUFt7ZVv7W2qBGZznI3scO1Ise+Olg=",
+      "private_key": "uFB2ugcpjMcUUspUPIMW+sdk4ky2YxmC4flSo9LEP2w=",
       "tag": "\ud83c\uddee\ud83c\uddf7Iran",
       "type": "wireguard",
       "workers": 2
     },
     {
-      "address": ["172.16.0.3/32", "2606:4700:110:881f:999d:2604:1c73:e2d2/128"],
+      "address": [
+        "172.16.0.3/32",
+        "2606:4700:110:881f:999d:2604:1c73:e2d2/128"
+      ],
       "detour": "\ud83c\uddee\ud83c\uddf7Iran",
       "mtu": 1300,
       "peers": [
         {
-          "address": "8.6.112.205",
-          "allowed_ips": ["0.0.0.0/0", "::/0"],
+          "address": "8.6.112.100",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
           "persistent_keepalive_interval": 25,
-          "port": 8886,
+          "port": 8319,
           "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
-          "reserved": [95, 208, 67]
+          "reserved": [
+            95,
+            102,
+            127
+          ]
         }
       ],
-      "private_key": "oLvfuQkXXEQQwz1hJB1LAg3uiqJN+yoz15106Lfu01I=",
+      "private_key": "iH70LwoFef7e0UdWR2Zf+drKOH511psHflmPszykMnc=",
       "tag": "\ud83c\uddea\ud83c\uddfaEurope",
       "type": "wireguard",
       "workers": 2
@@ -87,7 +110,10 @@
   },
   "inbounds": [
     {
-      "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
       "auto_route": true,
       "mtu": 1500,
       "platform": {
@@ -115,14 +141,21 @@
   "outbounds": [
     {
       "default": "auto",
-      "outbounds": ["auto", "\ud83c\uddee\ud83c\uddf7Iran", "\ud83c\uddea\ud83c\uddfaEurope"],
+      "outbounds": [
+        "auto",
+        "\ud83c\uddee\ud83c\uddf7Iran",
+        "\ud83c\uddea\ud83c\uddfaEurope"
+      ],
       "tag": "proxy",
       "type": "selector"
     },
     {
       "interrupt_exist_connections": false,
       "interval": "5m0s",
-      "outbounds": ["\ud83c\uddee\ud83c\uddf7Iran", "\ud83c\uddea\ud83c\uddfaEurope"],
+      "outbounds": [
+        "\ud83c\uddee\ud83c\uddf7Iran",
+        "\ud83c\uddea\ud83c\uddfaEurope"
+      ],
       "tag": "auto",
       "tolerance": 50,
       "type": "urltest",
@@ -193,7 +226,12 @@
       },
       {
         "outbound": "direct",
-        "rule_set": ["geoip-private", "geosite-private", "geosite-ir", "geoip-ir"]
+        "rule_set": [
+          "geoip-private",
+          "geosite-private",
+          "geosite-ir",
+          "geoip-ir"
+        ]
       },
       {
         "outbound": "block",
