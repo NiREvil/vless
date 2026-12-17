@@ -1,7 +1,6 @@
 {
   "dns": {
     "final": "proxy-dns",
-    "independent_cache": true,
     "rules": [
       {
         "rule_set": "geosite-ir",
@@ -46,6 +45,12 @@
       "enabled": true
     }
   },
+  "http_clients": [
+    {
+      "detour": "direct",
+      "tag": "direct-http"
+    }
+  ],
   "inbounds": [
     {
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
@@ -58,7 +63,6 @@
           "server_port": 2080
         }
       },
-      "stack": "gvisor",
       "tag": "tun-in",
       "type": "tun"
     },
@@ -105,35 +109,31 @@
   "route": {
     "auto_detect_interface": true,
     "default_domain_resolver": "direct-dns",
+    "default_http_client": "direct-http",
     "final": "proxy",
     "override_android_vpn": true,
     "rule_set": [
       {
-        "download_detour": "direct",
         "tag": "geosite-ads",
         "type": "remote",
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/category-ads-all.srs"
       },
       {
-        "download_detour": "direct",
         "tag": "geosite-private",
         "type": "remote",
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/private.srs"
       },
       {
-        "download_detour": "direct",
         "tag": "geosite-ir",
         "type": "remote",
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/category-ir.srs"
       },
       {
-        "download_detour": "direct",
         "tag": "geoip-private",
         "type": "remote",
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geoip/private.srs"
       },
       {
-        "download_detour": "direct",
         "tag": "geoip-ir",
         "type": "remote",
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geoip/ir.srs"

@@ -10,9 +10,16 @@ on:
     - cron: '30 2,10,18 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: spring
+  cancel-in-progress: false
+
 jobs:
   build:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       matrix:
@@ -26,7 +33,7 @@ jobs:
           fetch-depth: 0
           submodules: 'recursive'
           token: ${{ secrets.GITHUB_TOKEN }}
-    
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
@@ -51,16 +58,13 @@ jobs:
         run: |
           git config --local user.name "Diana-Cl"
           git config --local user.email "135276904+Diana-Cl@users.noreply.github.com"
-          
-          # Add all generated JSON files to staging
           git add *.json
-          
-          # Check if there are any changes to commit
+
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
             echo "Changes detected. Committing and pushing..."
-            git commit -m "Automated config refresh completed at: $(TZ='Asia/Tehran' date '+%H:%M:%S')" -m "Wireguard private keys, reserved, addresses and all IPs have been renewed"
+            git commit -m "Automated config refresh completed at: $(TZ='Asia/Tehran' date '+%H:%M:%S')" -m "MASQUE accounts, certificates and endpoints have been renewed"
             git -c committer.name="NiREvil" -c committer.email="126243832+NiREvil@users.noreply.github.com" commit --amend --no-edit
             git push
           fi
