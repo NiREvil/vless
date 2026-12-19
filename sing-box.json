@@ -8,7 +8,10 @@
       },
       {
         "server": "proxy-dns",
-        "source_ip_cidr": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"]
+        "source_ip_cidr": [
+          "172.19.0.1/30",
+          "fdfe:dcba:9876::1/126"
+        ]
       },
       {
         "clash_mode": "Direct",
@@ -41,168 +44,188 @@
   },
   "endpoints": [
     {
-      "address": ["172.16.0.2/32", "2606:4700:110:838d:e1a4:5bc6:425:6f93/128"],
-      "capsule_include_context_id": false,
-      "headers": {
-        "Host": "cloudflareaccess.com",
-        "User-Agent": "",
-        "cf-connect-proto": "cf-connect-ip",
-        "pq-enabled": "false"
-      },
-      "http2_connect_mode": "plain",
-      "mtu": 1280,
-      "path": "/",
-      "protocol": "cf-connect-ip",
+      "type": "masque-client",
+      "tag": "MASQUE-01",
       "server": "162.159.198.26",
       "server_port": 8095,
-      "tag": "MASQUE-01",
+      "protocol": "cf-connect-ip",
+      "path": "/",
+      "headers": {
+        "Host": "cloudflareaccess.com",
+        "cf-connect-proto": "cf-connect-ip",
+        "pq-enabled": "false",
+        "User-Agent": ""
+      },
+      "version": 2,
+      "http2_connect_mode": "plain",
+      "capsule_include_context_id": false,
       "tls": {
-        "certificate_public_key_sha256": ["61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="],
+        "enabled": true,
+        "server_name": "www.harvard.edu",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH+MIGmoAMCAQICFHBlITTUXDmNiC/43yL4WQ000wu6MAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjE4MDgxNDEzWhcNMjcwMTE4MDgxNDEzWjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAEZqNLEfvm4Z0gxURGYyjOuiaL0lzZoazWxMAtrlybnti46kZM",
-          "Hqzi2+6QzufAt5n0kIEzjy4rR+uY4DVcsK3EozAKBggqhkjOPQQDAgNHADBEAiBO",
-          "hR6HMExQ6u+yMBLq932RXEhYLeIhMX10rIMZNyezEQIgAxmakTxqGy57JN2hWPqW",
-          "yKtB1CO0xVkMy7LuoIkXhlM=",
+          "MIH/MIGmoAMCAQICFFSlaFJNypRxZ+hGNhuEsV3vRroZMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjE4MTUzMjAxWhcNMjcwMTE4MTUzMjAxWjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEnFlRPSwCrIvdWsZeiRgYDzFjmp1rLO1HRhFGbNZ9KWqBnr9P",
+          "OW9XqLL+sBHlrmRr27M9ca9/80u8WbfZUDX2TTAKBggqhkjOPQQDAgNIADBFAiEA",
+          "uCLkt4x3ABN3Wqc+gZOZwGtkQkHAM8GBKqed3T73r3ECIHIFiQ+WmZtSf5xqFv5F",
+          "ftrmEvm48iWq6yt0SM6k6ysP",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIIKH2Cg+ulk8zqOiVG6JIuz+vVKIAufUVCKcx9TpX4zNoAoGCCqGSM49",
-          "AwEHoUQDQgAEZqNLEfvm4Z0gxURGYyjOuiaL0lzZoazWxMAtrlybnti46kZMHqzi",
-          "2+6QzufAt5n0kIEzjy4rR+uY4DVcsK3Eow==",
+          "MHcCAQEEIFfBpHohTrcLtYs48rVRT3rqs2w9bBAdufyTvgql5hrwoAoGCCqGSM49",
+          "AwEHoUQDQgAEnFlRPSwCrIvdWsZeiRgYDzFjmp1rLO1HRhFGbNZ9KWqBnr9POW9X",
+          "qLL+sBHlrmRr27M9ca9/80u8WbfZUDX2TQ==",
           "-----END EC PRIVATE KEY-----"
         ],
-        "enabled": true,
-        "server_name": "repo.steampowered.com"
+        "certificate_public_key_sha256": [
+          "61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="
+        ]
       },
-      "type": "masque-client",
-      "version": 2
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:80ab:ea4:3a28:f7ed:e42b/128"
+      ],
+      "mtu": 1280
     },
     {
-      "address": ["172.16.0.2/32", "2606:4700:110:838d:e1a4:5bc6:425:6f93/128"],
-      "capsule_include_context_id": false,
-      "headers": {
-        "Host": "cloudflareaccess.com",
-        "User-Agent": "",
-        "cf-connect-proto": "cf-connect-ip",
-        "pq-enabled": "false"
-      },
-      "http2_connect_mode": "plain",
-      "mtu": 1280,
-      "path": "/",
-      "protocol": "cf-connect-ip",
+      "type": "masque-client",
+      "tag": "MASQUE-02",
       "server": "162.159.198.43",
       "server_port": 1701,
-      "tag": "MASQUE-02",
+      "protocol": "cf-connect-ip",
+      "path": "/",
+      "headers": {
+        "Host": "cloudflareaccess.com",
+        "cf-connect-proto": "cf-connect-ip",
+        "pq-enabled": "false",
+        "User-Agent": ""
+      },
+      "version": 2,
+      "http2_connect_mode": "plain",
+      "capsule_include_context_id": false,
       "tls": {
-        "certificate_public_key_sha256": ["61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="],
+        "enabled": true,
+        "server_name": "visa.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIIBADCBpqADAgECAhQQxGVvDnYk7XRRzErvaXxXMbCpGjAKBggqhkjOPQQDAjAA",
-          "MB4XDTI2MTIxODA4MTQxM1oXDTI3MDExODA4MTQxM1owADBZMBMGByqGSM49AgEG",
-          "CCqGSM49AwEHA0IABGajSxH75uGdIMVERmMozromi9Jc2aGs1sTALa5cm57YuOpG",
-          "TB6s4tvukM7nwLeZ9JCBM48uK0frmOA1XLCtxKMwCgYIKoZIzj0EAwIDSQAwRgIh",
-          "ALZBF+LdF/kjrjycXVOMr/4AiPTDte0q1pQScvZ4gY1bAiEA+JcERsvf/tMwJdou",
-          "T7mHcmibm6MXFe4Bho1inM8d2I8=",
+          "MIH+MIGmoAMCAQICFEkhwOWuZv+ZOWTEIrXsUS3r1aeUMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjE4MTUzMjAxWhcNMjcwMTE4MTUzMjAxWjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEnFlRPSwCrIvdWsZeiRgYDzFjmp1rLO1HRhFGbNZ9KWqBnr9P",
+          "OW9XqLL+sBHlrmRr27M9ca9/80u8WbfZUDX2TTAKBggqhkjOPQQDAgNHADBEAiBc",
+          "I55wN6EUbwwc5NbGv27VwGYVubMlm6T64qppkEmCUgIgfatr7xcFWbaiPdrkdpxR",
+          "/e8dDvVPJ8v31+TXcf72PLs=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIIKH2Cg+ulk8zqOiVG6JIuz+vVKIAufUVCKcx9TpX4zNoAoGCCqGSM49",
-          "AwEHoUQDQgAEZqNLEfvm4Z0gxURGYyjOuiaL0lzZoazWxMAtrlybnti46kZMHqzi",
-          "2+6QzufAt5n0kIEzjy4rR+uY4DVcsK3Eow==",
+          "MHcCAQEEIFfBpHohTrcLtYs48rVRT3rqs2w9bBAdufyTvgql5hrwoAoGCCqGSM49",
+          "AwEHoUQDQgAEnFlRPSwCrIvdWsZeiRgYDzFjmp1rLO1HRhFGbNZ9KWqBnr9POW9X",
+          "qLL+sBHlrmRr27M9ca9/80u8WbfZUDX2TQ==",
           "-----END EC PRIVATE KEY-----"
         ],
-        "enabled": true,
-        "server_name": "ws.chatgpt.com"
+        "certificate_public_key_sha256": [
+          "61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="
+        ]
       },
-      "type": "masque-client",
-      "version": 2
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:80ab:ea4:3a28:f7ed:e42b/128"
+      ],
+      "mtu": 1280
     },
     {
-      "address": ["172.16.0.2/32", "2606:4700:110:8c27:81b8:1c6e:f0e6:f2f9/128"],
-      "capsule_include_context_id": false,
-      "headers": {
-        "Host": "cloudflareaccess.com",
-        "User-Agent": "",
-        "cf-connect-proto": "cf-connect-ip",
-        "pq-enabled": "false"
-      },
-      "http2_connect_mode": "plain",
-      "mtu": 1280,
-      "path": "/",
-      "protocol": "cf-connect-ip",
+      "type": "masque-client",
+      "tag": "MASQUE-03",
       "server": "162.159.198.169",
       "server_port": 4443,
-      "tag": "MASQUE-03",
-      "tls": {
-        "certificate_public_key_sha256": ["61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="],
-        "client_certificate": [
-          "-----BEGIN CERTIFICATE-----",
-          "MIH+MIGmoAMCAQICFF2SjFkROWA3JfmKUxEW/6nI/MCNMAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjE4MDgxNDEzWhcNMjcwMTE4MDgxNDEzWjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAED8i+vsAi8cqsCCXpYtfilIppCk4EqZa2QnfDoRVudOgBMOcy",
-          "obdLWxK/4vNmVzmW6aj++5spRNfZL9XX2U/DVzAKBggqhkjOPQQDAgNHADBEAiAL",
-          "tU7bNHJMVZ+dTRbsiJUv0nf4O3at/qYYZK7y7t11dwIgZsD/OqQEuolojZFgWMu/",
-          "jMY3bDWd1np8ArNl9B0y5BA=",
-          "-----END CERTIFICATE-----"
-        ],
-        "client_key": [
-          "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIC3nVqMcv6BislGF5CziEydjHyStzbuA6vZ4tO9JcUFCoAoGCCqGSM49",
-          "AwEHoUQDQgAED8i+vsAi8cqsCCXpYtfilIppCk4EqZa2QnfDoRVudOgBMOcyobdL",
-          "WxK/4vNmVzmW6aj++5spRNfZL9XX2U/DVw==",
-          "-----END EC PRIVATE KEY-----"
-        ],
-        "enabled": true,
-        "server_name": "cdnjs.cloudflare.com"
-      },
-      "type": "masque-client",
-      "version": 2
-    },
-    {
-      "address": ["172.16.0.2/32", "2606:4700:110:8c27:81b8:1c6e:f0e6:f2f9/128"],
-      "capsule_include_context_id": false,
+      "protocol": "cf-connect-ip",
+      "path": "/",
       "headers": {
         "Host": "cloudflareaccess.com",
-        "User-Agent": "",
         "cf-connect-proto": "cf-connect-ip",
-        "pq-enabled": "false"
+        "pq-enabled": "false",
+        "User-Agent": ""
       },
+      "version": 2,
       "http2_connect_mode": "plain",
-      "mtu": 1280,
-      "path": "/",
-      "protocol": "cf-connect-ip",
-      "server": "162.159.198.232",
-      "server_port": 443,
-      "tag": "MASQUE-04",
+      "capsule_include_context_id": false,
       "tls": {
-        "certificate_public_key_sha256": ["61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="],
+        "enabled": true,
+        "server_name": "repo.steampowered.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH/MIGmoAMCAQICFG/9ym9eEmCSxZJZckFul2/eDXP5MAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjE4MDgxNDEzWhcNMjcwMTE4MDgxNDEzWjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAED8i+vsAi8cqsCCXpYtfilIppCk4EqZa2QnfDoRVudOgBMOcy",
-          "obdLWxK/4vNmVzmW6aj++5spRNfZL9XX2U/DVzAKBggqhkjOPQQDAgNIADBFAiEA",
-          "9dBuypdcArtRUzrP+M5iiQZQ20aGXRTGC5P2QPoIqdkCIC9v+CgcTo7RYQkDWImv",
-          "lOy3COENm5Xc5HmFhBcTqH7b",
+          "MIH/MIGmoAMCAQICFFm+48vgRNrSAXgK61gZ55/B8OHMMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjE4MTUzMjAxWhcNMjcwMTE4MTUzMjAxWjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEsl8rOL/t6w7iPdBpvk9aNec3a8SmBlnsWV33brj+fAMzkAV5",
+          "3U7KHecKeuoEqW4CHgWIZV3QsI6SMXVxzh/UzDAKBggqhkjOPQQDAgNIADBFAiEA",
+          "kKxwKsqC8OsgMriQ2+Cp8zNyZxbEb5tSu5jwvgijSwUCIHFMmxLCKLM6y/YkcCd3",
+          "UDNBu9zFO9F3PF3KDFdpHAYZ",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIC3nVqMcv6BislGF5CziEydjHyStzbuA6vZ4tO9JcUFCoAoGCCqGSM49",
-          "AwEHoUQDQgAED8i+vsAi8cqsCCXpYtfilIppCk4EqZa2QnfDoRVudOgBMOcyobdL",
-          "WxK/4vNmVzmW6aj++5spRNfZL9XX2U/DVw==",
+          "MHcCAQEEICG60fK21xuYfOEn1TWXky6A+RjoJ4uKQuRALx5CayoPoAoGCCqGSM49",
+          "AwEHoUQDQgAEsl8rOL/t6w7iPdBpvk9aNec3a8SmBlnsWV33brj+fAMzkAV53U7K",
+          "HecKeuoEqW4CHgWIZV3QsI6SMXVxzh/UzA==",
           "-----END EC PRIVATE KEY-----"
         ],
-        "enabled": true,
-        "server_name": "store.steampowered.com"
+        "certificate_public_key_sha256": [
+          "61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="
+        ]
       },
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:8d46:1ff4:7fc0:f8e:afa7/128"
+      ],
+      "mtu": 1280
+    },
+    {
       "type": "masque-client",
-      "version": 2
+      "tag": "MASQUE-04",
+      "server": "162.159.198.232",
+      "server_port": 443,
+      "protocol": "cf-connect-ip",
+      "path": "/",
+      "headers": {
+        "Host": "cloudflareaccess.com",
+        "cf-connect-proto": "cf-connect-ip",
+        "pq-enabled": "false",
+        "User-Agent": ""
+      },
+      "version": 2,
+      "http2_connect_mode": "plain",
+      "capsule_include_context_id": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.kimi.ai",
+        "client_certificate": [
+          "-----BEGIN CERTIFICATE-----",
+          "MIH/MIGmoAMCAQICFArwzEm2CWY/5Q7bk0mcgZ0ff78SMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjE4MTUzMjAxWhcNMjcwMTE4MTUzMjAxWjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEsl8rOL/t6w7iPdBpvk9aNec3a8SmBlnsWV33brj+fAMzkAV5",
+          "3U7KHecKeuoEqW4CHgWIZV3QsI6SMXVxzh/UzDAKBggqhkjOPQQDAgNIADBFAiEA",
+          "zSoUbh+1VLWB/XaEAE00lJK441fDjvPeUfaQtaS2hz0CIAXIpZIgULbBKwzvOTRs",
+          "gjMRG2zTmeqgIurNcbape/BC",
+          "-----END CERTIFICATE-----"
+        ],
+        "client_key": [
+          "-----BEGIN EC PRIVATE KEY-----",
+          "MHcCAQEEICG60fK21xuYfOEn1TWXky6A+RjoJ4uKQuRALx5CayoPoAoGCCqGSM49",
+          "AwEHoUQDQgAEsl8rOL/t6w7iPdBpvk9aNec3a8SmBlnsWV33brj+fAMzkAV53U7K",
+          "HecKeuoEqW4CHgWIZV3QsI6SMXVxzh/UzA==",
+          "-----END EC PRIVATE KEY-----"
+        ],
+        "certificate_public_key_sha256": [
+          "61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="
+        ]
+      },
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:8d46:1ff4:7fc0:f8e:afa7/128"
+      ],
+      "mtu": 1280
     }
   ],
   "experimental": {
@@ -218,7 +241,10 @@
   ],
   "inbounds": [
     {
-      "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
       "auto_route": true,
       "mtu": 1500,
       "platform": {
@@ -245,14 +271,25 @@
   "outbounds": [
     {
       "default": "auto",
-      "outbounds": ["auto", "MASQUE-01", "MASQUE-02", "MASQUE-03", "MASQUE-04"],
+      "outbounds": [
+        "auto",
+        "MASQUE-01",
+        "MASQUE-02",
+        "MASQUE-03",
+        "MASQUE-04"
+      ],
       "tag": "proxy",
       "type": "selector"
     },
     {
       "interrupt_exist_connections": false,
       "interval": "5m0s",
-      "outbounds": ["MASQUE-01", "MASQUE-02", "MASQUE-03", "MASQUE-04"],
+      "outbounds": [
+        "MASQUE-01",
+        "MASQUE-02",
+        "MASQUE-03",
+        "MASQUE-04"
+      ],
       "tag": "auto",
       "tolerance": 50,
       "type": "urltest",
@@ -319,7 +356,12 @@
       },
       {
         "outbound": "direct",
-        "rule_set": ["geoip-private", "geosite-private", "geosite-ir", "geoip-ir"]
+        "rule_set": [
+          "geoip-private",
+          "geosite-private",
+          "geosite-ir",
+          "geoip-ir"
+        ]
       },
       {
         "outbound": "block",
