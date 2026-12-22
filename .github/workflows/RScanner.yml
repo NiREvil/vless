@@ -8,12 +8,12 @@ on:
       - '**/proxies-main.rs'
       - '**/RScanner.yml'
   schedule:
-    - cron: '0 5 * * *'
+    - cron: '55 5 * * *'
   workflow_dispatch:
 
 jobs:
   update-proxies:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     name: Scan and test proxies
     timeout-minutes: 20
 
@@ -48,10 +48,14 @@ jobs:
     - name: Commit and Push if Changed
       if: ${{ success() }}
       run: |
-        git config --global user.name "google-labs-jules[bot]"
-        git config --global user.email "161369871+google-labs-jules[bot]@users.noreply.github.com"
+        git config --global user.name "EEvanescence"
+        git config --global user.email "127026836+EEvanescence@users.noreply.github.com"
         git add sub/ProxyIP-Daily.md sub/ProxyIP-for-zizifn.json
-        git diff --cached --quiet || git commit -m "ProxyIP Daily Update | $(TZ='Asia/Tehran' date '+%Y-%m-%d %H:%M:%S') | Fetched, validated, enriched & risk-scored all active proxies"
-        git -c committer.name="Diana-Cl" -c committer.email="135276904+Diana-Cl@users.noreply.github.com" commit --amend --no-edit
-        git push origin main
+        if git diff --cached --quiet; then
+          echo "No changes to commit."
+        else
+          git commit -m "ProxyIP Daily Update | $(TZ='Asia/Tehran' date '+%Y-%m-%d %H:%M:%S') | Fetched, validated, enriched & risk-scored all active proxies"
+          git -c committer.name="Diana-Cl" -c committer.email="135276904+Diana-Cl@users.noreply.github.com" commit --amend --no-edit
+          git push origin main
+        fi
       shell: bash
