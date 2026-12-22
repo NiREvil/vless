@@ -52,6 +52,10 @@ const RISK_BUDGET_SECONDS: u64 = 12;
 const TARGET_PROXY_PORT: u16 = 443;
 const MAX_RESPONSE_BYTES: usize = 64 * 1024;
 const RISK_CACHE_TTL_SECONDS: i64 = 7 * 24 * 60 * 60;
+// Must match the workflow cron ('55 5 * * *' in RScanner.yml). The minute
+// is deliberately off the hour to avoid GitHub's top-of-hour runner rush.
+const SCHEDULE_UTC_HOUR: u32 = 5;
+const SCHEDULE_UTC_MINUTE: u32 = 55;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
@@ -997,7 +1001,9 @@ fn write_markdown_report(proxies_by_country: &BTreeMap<String, Vec<ProxyInfo>>, 
     let now = Utc::now();
     let tehran_now = now.with_timezone(&Tehran);
     let today_run = chrono::DateTime::<Utc>::from_naive_utc_and_offset(
-        now.date_naive().and_hms_opt(5, 0, 0).unwrap(),
+        now.date_naive()
+            .and_hms_opt(SCHEDULE_UTC_HOUR, SCHEDULE_UTC_MINUTE, 0)
+            .unwrap(),
         Utc,
     );
     let next_run = if today_run > now {
