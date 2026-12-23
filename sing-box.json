@@ -61,22 +61,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "visa.com",
+        "server_name": "dynu.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH+MIGmoAMCAQICFCKSwNJ1grs231EfTQ+XsDPq0PDqMAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjIxMjMyNDI0WhcNMjcwMTIxMjMyNDI0WjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAEBqgDVlLqkJvvvPbrLgn51/wbtA84d+1XX9hEOWjceYawzUaZ",
-          "l9fqypM/p7JbJpXCHCI16KaoXtRlukjky742nTAKBggqhkjOPQQDAgNHADBEAiA4",
-          "S5HNfFPtHtsLUq7Ab+TeGEyzPvhBNtDXymPr/QaycgIgHdv3kGAkLfKl8xKjSANk",
-          "PG+RpCjxkpJIFomidb4w5Kk=",
+          "MIH+MIGmoAMCAQICFGR1iugeNWA83Vs3KAi1brVvVDKwMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjIyMDg1NjUxWhcNMjcwMTIyMDg1NjUxWjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAElZhThNUBUdgeJTxyDWBS43MFI2o63PXnmq/BV9wHUBddTvqT",
+          "8m6sHOfBbqUrgrpP4mZPF74DrAfZWflpsfyLNDAKBggqhkjOPQQDAgNHADBEAiA2",
+          "4rECQ7Ibp020KNNf6UcKF4xBgVuKBvTffMZQ9LdCZAIgf01mY32jd0DoShHXojht",
+          "NG0RBEOcu2HSmrNLD1Y4i+c=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIHtDtIv8exJWWW9AsO8X0cn63hd7hjicn7uyCzEWyryzoAoGCCqGSM49",
-          "AwEHoUQDQgAEBqgDVlLqkJvvvPbrLgn51/wbtA84d+1XX9hEOWjceYawzUaZl9fq",
-          "ypM/p7JbJpXCHCI16KaoXtRlukjky742nQ==",
+          "MHcCAQEEINCZoiYp+owbcIfvbQc69vlLXwu1AUmSz3MFBIbH2CepoAoGCCqGSM49",
+          "AwEHoUQDQgAElZhThNUBUdgeJTxyDWBS43MFI2o63PXnmq/BV9wHUBddTvqT8m6s",
+          "HOfBbqUrgrpP4mZPF74DrAfZWflpsfyLNA==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -85,7 +85,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8e86:d726:cc1f:a27e:be41/128"
+        "2606:4700:110:853e:d171:59b0:ee93:79bf/128"
       ],
       "mtu": 1280
     },
@@ -107,22 +107,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "www.kimi.ai",
+        "server_name": "cloudflare.dev",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIIBADCBpqADAgECAhQ02KJzI03AAxCMQjU570e/ri9DtDAKBggqhkjOPQQDAjAA",
-          "MB4XDTI2MTIyMTIzMjQyNFoXDTI3MDEyMTIzMjQyNFowADBZMBMGByqGSM49AgEG",
-          "CCqGSM49AwEHA0IABAaoA1ZS6pCb77z26y4J+df8G7QPOHftV1/YRDlo3HmGsM1G",
-          "mZfX6sqTP6eyWyaVwhwiNeimqF7UZbpI5Mu+Np0wCgYIKoZIzj0EAwIDSQAwRgIh",
-          "AM3Qyj3krPAhCRO4Fbh63RbfD1Y6Z3gC1aoQyVDn1B/2AiEA4TerSDpFBN8YJg1p",
-          "vyyzw8zhcf0tER+tViiZaRyGe08=",
+          "MIIBADCBpqADAgECAhRdLZZre5YKvGK4xhwcxy4WoihRGzAKBggqhkjOPQQDAjAA",
+          "MB4XDTI2MTIyMjA4NTY1MVoXDTI3MDEyMjA4NTY1MVowADBZMBMGByqGSM49AgEG",
+          "CCqGSM49AwEHA0IABJWYU4TVAVHYHiU8cg1gUuNzBSNqOtz155qvwVfcB1AXXU76",
+          "k/JurBznwW6lK4K6T+JmTxe+A6wH2Vn5abH8izQwCgYIKoZIzj0EAwIDSQAwRgIh",
+          "AP84JyxsrDV34QqAV0VU9LMp5Zo4ZZFs38ymrsSH6f+MAiEA2sBNiNOJEuPN60Lg",
+          "o9VT3eLEWX0XTKrI+gm5mAywUuw=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIHtDtIv8exJWWW9AsO8X0cn63hd7hjicn7uyCzEWyryzoAoGCCqGSM49",
-          "AwEHoUQDQgAEBqgDVlLqkJvvvPbrLgn51/wbtA84d+1XX9hEOWjceYawzUaZl9fq",
-          "ypM/p7JbJpXCHCI16KaoXtRlukjky742nQ==",
+          "MHcCAQEEINCZoiYp+owbcIfvbQc69vlLXwu1AUmSz3MFBIbH2CepoAoGCCqGSM49",
+          "AwEHoUQDQgAElZhThNUBUdgeJTxyDWBS43MFI2o63PXnmq/BV9wHUBddTvqT8m6s",
+          "HOfBbqUrgrpP4mZPF74DrAfZWflpsfyLNA==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -131,7 +131,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8e86:d726:cc1f:a27e:be41/128"
+        "2606:4700:110:853e:d171:59b0:ee93:79bf/128"
       ],
       "mtu": 1280
     },
@@ -153,22 +153,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "dynu.com",
+        "server_name": "www.cloudflare.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH/MIGmoAMCAQICFCq7lAJX6ew/9G6sngwwJUrcUKTKMAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjIxMjMyNDI0WhcNMjcwMTIxMjMyNDI0WjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAEd0FK+2wF93t40iKpxrIDn7qFcgP9lW387AwlC6lBwOJaVWiT",
-          "nY0epopk+LAc9C2jVPHjJNFdyy9YVIWCn3dRnTAKBggqhkjOPQQDAgNIADBFAiAw",
-          "t5BWpujuMKrox0Jz8nQGYY5e8rat+eXjz7fwWS9s1wIhAOcdvxuEfG1aOVo2ROa8",
-          "3nZgUNC8C6XJeCaStT0+KMTZ",
+          "MIH+MIGmoAMCAQICFHcLIBgkXbpP6R0xSgaMEAkcqQ9iMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjIyMDg1NjUxWhcNMjcwMTIyMDg1NjUxWjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEIyhbnDVtn5t4JKtAahqgEtOXtMR6wPNJviFQLV2g+5y5IcXH",
+          "YUuPHWKiGmXiztR8hwy2bSV70vwW4d+GHI3+UDAKBggqhkjOPQQDAgNHADBEAiBy",
+          "14EbqPg/7glkvt8zGdhv5lsmY3ZMelPb7nnpKR2J2AIgVBeq+hm92ZECWZ9Xwymx",
+          "DTBqn7wsmTJUurQ6N6q9GDk=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIFbiVwXBSl8mwiStdN/TGymLDE4jPgUxZCr3LzP34fwfoAoGCCqGSM49",
-          "AwEHoUQDQgAEd0FK+2wF93t40iKpxrIDn7qFcgP9lW387AwlC6lBwOJaVWiTnY0e",
-          "popk+LAc9C2jVPHjJNFdyy9YVIWCn3dRnQ==",
+          "MHcCAQEEIJOzQrgOXrWheGUOL2HLtysigzkcyw2rGLtadK6AePVWoAoGCCqGSM49",
+          "AwEHoUQDQgAEIyhbnDVtn5t4JKtAahqgEtOXtMR6wPNJviFQLV2g+5y5IcXHYUuP",
+          "HWKiGmXiztR8hwy2bSV70vwW4d+GHI3+UA==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -177,7 +177,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:87c8:8900:dd61:1dee:eabe/128"
+        "2606:4700:110:8d2e:85f7:68a3:ded5:ecd/128"
       ],
       "mtu": 1280
     },
@@ -199,22 +199,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "ws.chatgpt.com",
+        "server_name": "profile.activision.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIIBADCBpqADAgECAhRqs/DDuEpXrxXT94sjT5Sw78G1RTAKBggqhkjOPQQDAjAA",
-          "MB4XDTI2MTIyMTIzMjQyNFoXDTI3MDEyMTIzMjQyNFowADBZMBMGByqGSM49AgEG",
-          "CCqGSM49AwEHA0IABHdBSvtsBfd7eNIiqcayA5+6hXID/ZVt/OwMJQupQcDiWlVo",
-          "k52NHqaKZPiwHPQto1Tx4yTRXcsvWFSFgp93UZ0wCgYIKoZIzj0EAwIDSQAwRgIh",
-          "AJzcXAkiyKYsBYhnTo8NbMGcTTOzyVMiIgA7TZstQRTsAiEAizDN4JSzLNZnCVk8",
-          "jqWZX/luKTDWmUBo3/TfkjDDuL0=",
+          "MIIBADCBpqADAgECAhRBR/xu8G1ErrJayE5sBpIM98QX2jAKBggqhkjOPQQDAjAA",
+          "MB4XDTI2MTIyMjA4NTY1MVoXDTI3MDEyMjA4NTY1MVowADBZMBMGByqGSM49AgEG",
+          "CCqGSM49AwEHA0IABCMoW5w1bZ+beCSrQGoaoBLTl7TEesDzSb4hUC1doPucuSHF",
+          "x2FLjx1iohpl4s7UfIcMtm0le9L8FuHfhhyN/lAwCgYIKoZIzj0EAwIDSQAwRgIh",
+          "APVatrzxeEcrMXdfB4IP4zke8pVwIQC/nka62GnBa/cuAiEAywssbcZGWeW7T6l/",
+          "D9GQ75cJ5zbB/ixnhgFPEaUOKms=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIFbiVwXBSl8mwiStdN/TGymLDE4jPgUxZCr3LzP34fwfoAoGCCqGSM49",
-          "AwEHoUQDQgAEd0FK+2wF93t40iKpxrIDn7qFcgP9lW387AwlC6lBwOJaVWiTnY0e",
-          "popk+LAc9C2jVPHjJNFdyy9YVIWCn3dRnQ==",
+          "MHcCAQEEIJOzQrgOXrWheGUOL2HLtysigzkcyw2rGLtadK6AePVWoAoGCCqGSM49",
+          "AwEHoUQDQgAEIyhbnDVtn5t4JKtAahqgEtOXtMR6wPNJviFQLV2g+5y5IcXHYUuP",
+          "HWKiGmXiztR8hwy2bSV70vwW4d+GHI3+UA==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -223,7 +223,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:87c8:8900:dd61:1dee:eabe/128"
+        "2606:4700:110:8d2e:85f7:68a3:ded5:ecd/128"
       ],
       "mtu": 1280
     }
