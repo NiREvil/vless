@@ -8,10 +8,7 @@
       },
       {
         "server": "proxy-dns",
-        "source_ip_cidr": [
-          "172.19.0.1/30",
-          "fdfe:dcba:9876::1/126"
-        ]
+        "source_ip_cidr": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"]
       },
       {
         "clash_mode": "Direct",
@@ -44,24 +41,23 @@
   },
   "endpoints": [
     {
-      "type": "masque-client",
-      "tag": "MASQUE-01",
-      "server": "162.159.198.26",
-      "server_port": 8095,
-      "protocol": "cf-connect-ip",
-      "path": "/",
+      "address": ["172.16.0.2/32", "2606:4700:110:8a5c:df1f:45f6:e04d:fa1a/128"],
+      "capsule_include_context_id": false,
       "headers": {
         "Host": "cloudflareaccess.com",
+        "User-Agent": "",
         "cf-connect-proto": "cf-connect-ip",
-        "pq-enabled": "false",
-        "User-Agent": ""
+        "pq-enabled": "false"
       },
-      "version": 2,
       "http2_connect_mode": "plain",
-      "capsule_include_context_id": false,
+      "mtu": 1280,
+      "path": "/",
+      "protocol": "cf-connect-ip",
+      "server": "162.159.198.26",
+      "server_port": 8095,
+      "tag": "MASQUE-01",
       "tls": {
-        "enabled": true,
-        "server_name": "www.visa.cn",
+        "certificate_public_key_sha256": ["61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="],
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
           "MIH/MIGmoAMCAQICFE5iVM9jhYVFOSrHd9UlzaBD31z0MAoGCCqGSM49BAMCMAAw",
@@ -79,35 +75,30 @@
           "VIuoIsxYrF76l7tnAOJzqjp8RGEmbfEJ4g==",
           "-----END EC PRIVATE KEY-----"
         ],
-        "certificate_public_key_sha256": [
-          "61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="
-        ]
+        "enabled": true,
+        "server_name": "www.visa.cn"
       },
-      "address": [
-        "172.16.0.2/32",
-        "2606:4700:110:8a5c:df1f:45f6:e04d:fa1a/128"
-      ],
-      "mtu": 1280
+      "type": "masque-client",
+      "version": 2
     },
     {
-      "type": "masque-client",
-      "tag": "MASQUE-02",
-      "server": "162.159.198.43",
-      "server_port": 1701,
-      "protocol": "cf-connect-ip",
-      "path": "/",
+      "address": ["172.16.0.2/32", "2606:4700:110:8a5c:df1f:45f6:e04d:fa1a/128"],
+      "capsule_include_context_id": false,
       "headers": {
         "Host": "cloudflareaccess.com",
+        "User-Agent": "",
         "cf-connect-proto": "cf-connect-ip",
-        "pq-enabled": "false",
-        "User-Agent": ""
+        "pq-enabled": "false"
       },
-      "version": 2,
       "http2_connect_mode": "plain",
-      "capsule_include_context_id": false,
+      "mtu": 1280,
+      "path": "/",
+      "protocol": "cf-connect-ip",
+      "server": "162.159.198.43",
+      "server_port": 1701,
+      "tag": "MASQUE-02",
       "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
+        "certificate_public_key_sha256": ["61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="],
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
           "MIIBADCBpqADAgECAhQodyxG/TFCszXa0KeaCPj22JDEKzAKBggqhkjOPQQDAjAA",
@@ -125,35 +116,30 @@
           "VIuoIsxYrF76l7tnAOJzqjp8RGEmbfEJ4g==",
           "-----END EC PRIVATE KEY-----"
         ],
-        "certificate_public_key_sha256": [
-          "61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="
-        ]
+        "enabled": true,
+        "server_name": "www.cloudflare.com"
       },
-      "address": [
-        "172.16.0.2/32",
-        "2606:4700:110:8a5c:df1f:45f6:e04d:fa1a/128"
-      ],
-      "mtu": 1280
+      "type": "masque-client",
+      "version": 2
     },
     {
-      "type": "masque-client",
-      "tag": "MASQUE-03",
-      "server": "162.159.198.169",
-      "server_port": 4443,
-      "protocol": "cf-connect-ip",
-      "path": "/",
+      "address": ["172.16.0.2/32", "2606:4700:110:83d7:9068:fea9:e72e:dabd/128"],
+      "capsule_include_context_id": false,
       "headers": {
         "Host": "cloudflareaccess.com",
+        "User-Agent": "",
         "cf-connect-proto": "cf-connect-ip",
-        "pq-enabled": "false",
-        "User-Agent": ""
+        "pq-enabled": "false"
       },
-      "version": 2,
       "http2_connect_mode": "plain",
-      "capsule_include_context_id": false,
+      "mtu": 1280,
+      "path": "/",
+      "protocol": "cf-connect-ip",
+      "server": "162.159.198.169",
+      "server_port": 4443,
+      "tag": "MASQUE-03",
       "tls": {
-        "enabled": true,
-        "server_name": "grok.com",
+        "certificate_public_key_sha256": ["61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="],
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
           "MIIBADCBpqADAgECAhRJ1mUn8KBycFU3fdH3HUgURU9vOzAKBggqhkjOPQQDAjAA",
@@ -171,35 +157,30 @@
           "qSOGaw4rZFdWwg6xx//Xij96UIgKy2C08Q==",
           "-----END EC PRIVATE KEY-----"
         ],
-        "certificate_public_key_sha256": [
-          "61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="
-        ]
+        "enabled": true,
+        "server_name": "grok.com"
       },
-      "address": [
-        "172.16.0.2/32",
-        "2606:4700:110:83d7:9068:fea9:e72e:dabd/128"
-      ],
-      "mtu": 1280
+      "type": "masque-client",
+      "version": 2
     },
     {
-      "type": "masque-client",
-      "tag": "MASQUE-04",
-      "server": "162.159.198.232",
-      "server_port": 443,
-      "protocol": "cf-connect-ip",
-      "path": "/",
+      "address": ["172.16.0.2/32", "2606:4700:110:83d7:9068:fea9:e72e:dabd/128"],
+      "capsule_include_context_id": false,
       "headers": {
         "Host": "cloudflareaccess.com",
+        "User-Agent": "",
         "cf-connect-proto": "cf-connect-ip",
-        "pq-enabled": "false",
-        "User-Agent": ""
+        "pq-enabled": "false"
       },
-      "version": 2,
       "http2_connect_mode": "plain",
-      "capsule_include_context_id": false,
+      "mtu": 1280,
+      "path": "/",
+      "protocol": "cf-connect-ip",
+      "server": "162.159.198.232",
+      "server_port": 443,
+      "tag": "MASQUE-04",
       "tls": {
-        "enabled": true,
-        "server_name": "speed.cloudflare.com",
+        "certificate_public_key_sha256": ["61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="],
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
           "MIH+MIGmoAMCAQICFHrvXLxH+8LucFXgL/xTFW1/vk5cMAoGCCqGSM49BAMCMAAw",
@@ -217,15 +198,11 @@
           "qSOGaw4rZFdWwg6xx//Xij96UIgKy2C08Q==",
           "-----END EC PRIVATE KEY-----"
         ],
-        "certificate_public_key_sha256": [
-          "61kbNqsmumF+mDcZGMELzerjdC2252VD+UvlJNzh1VU="
-        ]
+        "enabled": true,
+        "server_name": "speed.cloudflare.com"
       },
-      "address": [
-        "172.16.0.2/32",
-        "2606:4700:110:83d7:9068:fea9:e72e:dabd/128"
-      ],
-      "mtu": 1280
+      "type": "masque-client",
+      "version": 2
     }
   ],
   "experimental": {
@@ -241,10 +218,7 @@
   ],
   "inbounds": [
     {
-      "address": [
-        "172.19.0.1/30",
-        "fdfe:dcba:9876::1/126"
-      ],
+      "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
       "mtu": 1500,
       "platform": {
@@ -271,25 +245,14 @@
   "outbounds": [
     {
       "default": "auto",
-      "outbounds": [
-        "auto",
-        "MASQUE-01",
-        "MASQUE-02",
-        "MASQUE-03",
-        "MASQUE-04"
-      ],
+      "outbounds": ["auto", "MASQUE-01", "MASQUE-02", "MASQUE-03", "MASQUE-04"],
       "tag": "proxy",
       "type": "selector"
     },
     {
       "interrupt_exist_connections": false,
       "interval": "5m0s",
-      "outbounds": [
-        "MASQUE-01",
-        "MASQUE-02",
-        "MASQUE-03",
-        "MASQUE-04"
-      ],
+      "outbounds": ["MASQUE-01", "MASQUE-02", "MASQUE-03", "MASQUE-04"],
       "tag": "auto",
       "tolerance": 50,
       "type": "urltest",
@@ -356,12 +319,7 @@
       },
       {
         "outbound": "direct",
-        "rule_set": [
-          "geoip-private",
-          "geosite-private",
-          "geosite-ir",
-          "geoip-ir"
-        ]
+        "rule_set": ["geoip-private", "geosite-private", "geosite-ir", "geoip-ir"]
       },
       {
         "outbound": "block",
