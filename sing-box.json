@@ -61,22 +61,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "chat.openai.com",
+        "server_name": "ws.chatgpt.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIIBADCBpqADAgECAhQgvrJonaU0LSMDxEdhxBSUBdLboDAKBggqhkjOPQQDAjAA",
-          "MB4XDTI2MTIyNTIyMTIwOFoXDTI3MDEyNTIyMTIwOFowADBZMBMGByqGSM49AgEG",
-          "CCqGSM49AwEHA0IABNPHOXuyvGKlhltCUwvauXNX9u2FgTUItLXGaVLffRNf2WOU",
-          "JXb77nxZMSk/BQuMIiTjW9sm0DWWh/0yUvxsd5IwCgYIKoZIzj0EAwIDSQAwRgIh",
-          "AI1zUp2GkY4ApDdHOceTKjuy9bf3aV5prxgLiQDkZUO0AiEA/0mWlAWlEjKH9WWK",
-          "ilSqMUgIsDHtLmY+RNYb1/96mPY=",
+          "MIIBADCBpqADAgECAhRX3BC7db8SnD/9ChkX/OTtHtDMbTAKBggqhkjOPQQDAjAA",
+          "MB4XDTI2MTIyNjA5MDUxOFoXDTI3MDEyNjA5MDUxOFowADBZMBMGByqGSM49AgEG",
+          "CCqGSM49AwEHA0IABPe4BWe0Gx4Mc2a1XsJsnMfQjyEv2KufMQteXuTbnAU0mPbB",
+          "ip8jw1FDPYyH66mTOE0247eBjxIw2cZZx0sBch4wCgYIKoZIzj0EAwIDSQAwRgIh",
+          "ALe4lzmDuUdHzis7ogZqyfp/RBTPDzpdh2j5K10e6FlTAiEA6enlp40j9Xc3/Ejc",
+          "rJ8u+P46AZYZJFyD7ydR10pGuhQ=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIJQL98/EUQbkPOgALFjQvIy+DrCzQHLEz18Uw3pBcfkioAoGCCqGSM49",
-          "AwEHoUQDQgAE08c5e7K8YqWGW0JTC9q5c1f27YWBNQi0tcZpUt99E1/ZY5Qldvvu",
-          "fFkxKT8FC4wiJONb2ybQNZaH/TJS/Gx3kg==",
+          "MHcCAQEEIEBKPdDdWdZiUX5n33+srl5XbeeopVg66wN7MM6Nmf+PoAoGCCqGSM49",
+          "AwEHoUQDQgAE97gFZ7QbHgxzZrVewmycx9CPIS/Yq58xC15e5NucBTSY9sGKnyPD",
+          "UUM9jIfrqZM4TTbjt4GPEjDZxlnHSwFyHg==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -85,7 +85,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8e59:652d:2ece:8ea2:342a/128"
+        "2606:4700:110:8bc3:d233:c06f:df23:86f8/128"
       ],
       "mtu": 1280
     },
@@ -107,22 +107,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "ws.chatgpt.com",
+        "server_name": "cloudflare.dev",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH/MIGmoAMCAQICFFO2md+7KiOEzZE2GnoO8eNtZYllMAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjI1MjIxMjA4WhcNMjcwMTI1MjIxMjA4WjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAE08c5e7K8YqWGW0JTC9q5c1f27YWBNQi0tcZpUt99E1/ZY5Ql",
-          "dvvufFkxKT8FC4wiJONb2ybQNZaH/TJS/Gx3kjAKBggqhkjOPQQDAgNIADBFAiEA",
-          "n51N7EfqmpGuqh9u7XdVvnBVwUoqT1KYmTs0rMtfu7YCIDRZSh5H4KAZOEi6InnF",
-          "lAxJKM+DzF64PQj84CH0yCSY",
+          "MIH/MIGmoAMCAQICFDpwbYtLrlk7nI6sk676ZudEV7tmMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjI2MDkwNTE4WhcNMjcwMTI2MDkwNTE4WjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAE97gFZ7QbHgxzZrVewmycx9CPIS/Yq58xC15e5NucBTSY9sGK",
+          "nyPDUUM9jIfrqZM4TTbjt4GPEjDZxlnHSwFyHjAKBggqhkjOPQQDAgNIADBFAiAh",
+          "dF2Zr1AAqIq5pnNVagX/S3OPNY5mNtqEQgUNWTVfmwIhALwtcJw8Wmctsv1aiK/M",
+          "+vWpKQDyU/mQKTR+73sfCXkl",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIJQL98/EUQbkPOgALFjQvIy+DrCzQHLEz18Uw3pBcfkioAoGCCqGSM49",
-          "AwEHoUQDQgAE08c5e7K8YqWGW0JTC9q5c1f27YWBNQi0tcZpUt99E1/ZY5Qldvvu",
-          "fFkxKT8FC4wiJONb2ybQNZaH/TJS/Gx3kg==",
+          "MHcCAQEEIEBKPdDdWdZiUX5n33+srl5XbeeopVg66wN7MM6Nmf+PoAoGCCqGSM49",
+          "AwEHoUQDQgAE97gFZ7QbHgxzZrVewmycx9CPIS/Yq58xC15e5NucBTSY9sGKnyPD",
+          "UUM9jIfrqZM4TTbjt4GPEjDZxlnHSwFyHg==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -131,7 +131,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8e59:652d:2ece:8ea2:342a/128"
+        "2606:4700:110:8bc3:d233:c06f:df23:86f8/128"
       ],
       "mtu": 1280
     },
@@ -153,22 +153,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "zt-masque.cloudflareclient.com",
+        "server_name": "chess.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH+MIGmoAMCAQICFC3NaY8AVvHArvuCTdJQiuVQsNJQMAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjI1MjIxMjA4WhcNMjcwMTI1MjIxMjA4WjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAE8d6zdywoi9adoZ0JCGQDwVgmpvJJ9GWUssXaRQfvc16ztXTZ",
-          "KnGURGEnwiFNUlzunVi3k1E0lDpjYjBneaPUWzAKBggqhkjOPQQDAgNHADBEAiBA",
-          "kYnWtN4TrrmhkHG3xDAzJxN2oOvpaecDe0rTvLcCPQIgA8wGQt5eJzTw+06LLYiR",
-          "UO1vRGlrsKD2/tadnOBv8EU=",
+          "MIH+MIGmoAMCAQICFHMRM9cA7OQ7UjEdHiPrMrVu5azfMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjI2MDkwNTE4WhcNMjcwMTI2MDkwNTE4WjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEy522MDl/Fij8UN5vzufR7jXo5hqrS857BiN9ENpaGdrzeXDN",
+          "9b1JiWl+QQiPA6MKPg+0ZvV0vqLOzE+Ngz+TFTAKBggqhkjOPQQDAgNHADBEAiB+",
+          "HmdjFG8BDXVusHV4SC5OgZswolK9c+xwFFHTaLRsbwIgaCHS1u/Lm45LbkJUj7Bv",
+          "bTLf094bI4IwskNa05Y94Ok=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIFzHryhp7uvXUBzSrMQr8CPqlniGtm3iWpl6UoIkRASMoAoGCCqGSM49",
-          "AwEHoUQDQgAE8d6zdywoi9adoZ0JCGQDwVgmpvJJ9GWUssXaRQfvc16ztXTZKnGU",
-          "RGEnwiFNUlzunVi3k1E0lDpjYjBneaPUWw==",
+          "MHcCAQEEIHNvR9q3V7WeYs3u0IalefmlXZf0hNT1UE/1fYCPnU/5oAoGCCqGSM49",
+          "AwEHoUQDQgAEy522MDl/Fij8UN5vzufR7jXo5hqrS857BiN9ENpaGdrzeXDN9b1J",
+          "iWl+QQiPA6MKPg+0ZvV0vqLOzE+Ngz+TFQ==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -177,7 +177,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8b61:1a34:15ee:692d:9035/128"
+        "2606:4700:110:8660:2391:a3ce:4785:f15d/128"
       ],
       "mtu": 1280
     },
@@ -199,22 +199,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "www.oracle.com",
+        "server_name": "speed.cloudflare.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH/MIGmoAMCAQICFADZ338y3/Q8tBTBaqrKburXrR8VMAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjI1MjIxMjA4WhcNMjcwMTI1MjIxMjA4WjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAE8d6zdywoi9adoZ0JCGQDwVgmpvJJ9GWUssXaRQfvc16ztXTZ",
-          "KnGURGEnwiFNUlzunVi3k1E0lDpjYjBneaPUWzAKBggqhkjOPQQDAgNIADBFAiAZ",
-          "vJcOTGeEKmOvF90XduDX54Uf4FyjE3RsqKaRvErDjAIhAIZcnTkrHnnvynPFN2nU",
-          "9iC2MBo7yDJUVu8CY5QLuKn/",
+          "MIH/MIGmoAMCAQICFCPRxmQYH5egosmLBYMvfCsmJV3hMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjI2MDkwNTE4WhcNMjcwMTI2MDkwNTE4WjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEy522MDl/Fij8UN5vzufR7jXo5hqrS857BiN9ENpaGdrzeXDN",
+          "9b1JiWl+QQiPA6MKPg+0ZvV0vqLOzE+Ngz+TFTAKBggqhkjOPQQDAgNIADBFAiEA",
+          "nHpov/bHagcT2VrXK92gCW8PmK6BB37oHAVytojgNIcCIAxfpOnfPIFdkHXay/xb",
+          "9TxgHt5StqPS3GRXkLn8jqdj",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIFzHryhp7uvXUBzSrMQr8CPqlniGtm3iWpl6UoIkRASMoAoGCCqGSM49",
-          "AwEHoUQDQgAE8d6zdywoi9adoZ0JCGQDwVgmpvJJ9GWUssXaRQfvc16ztXTZKnGU",
-          "RGEnwiFNUlzunVi3k1E0lDpjYjBneaPUWw==",
+          "MHcCAQEEIHNvR9q3V7WeYs3u0IalefmlXZf0hNT1UE/1fYCPnU/5oAoGCCqGSM49",
+          "AwEHoUQDQgAEy522MDl/Fij8UN5vzufR7jXo5hqrS857BiN9ENpaGdrzeXDN9b1J",
+          "iWl+QQiPA6MKPg+0ZvV0vqLOzE+Ngz+TFQ==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -223,7 +223,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8b61:1a34:15ee:692d:9035/128"
+        "2606:4700:110:8660:2391:a3ce:4785:f15d/128"
       ],
       "mtu": 1280
     }
