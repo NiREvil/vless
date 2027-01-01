@@ -1,5 +1,5 @@
 # Generated configs for clash-meta with Cloudflare MASQUE & WireGuard proxies that have amnezia v2 parameters.
-# Time is: 2026-12-31T20:27:15.544805
+# Time is: 2027-01-01T13:28:28.536164
 
 mixed-port: 7890
 ipv6: true
@@ -57,14 +57,14 @@ tun:
 warp-dialer-common: &warp-dialer-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8559:845f:5685:561b:7ee7/128
+  ipv6: 2606:4700:110:8921:17a3:e3a4:f29b:eb99/128
   ip-version: ipv4
-  private-key: CNEh2ygd6npLrw0l3MN0GhA+XKl5aekAZ6XSsRtvzm4=
+  private-key: eDaZXrn5P66DsPQY0EDCt8GiN35F/ZP3ecyE6HRQOWE=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: 88XO
+  reserved: Vhk5
   udp: true
   mtu: 1280
   amnezia-wg-option:
@@ -75,14 +75,14 @@ warp-dialer-common: &warp-dialer-common
 warp-entry-common: &warp-entry-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8b9f:43d2:fe3d:f1e2:3372/128
+  ipv6: 2606:4700:110:8c66:5e5e:153:4cfb:da03/128
   ip-version: ipv4
-  private-key: aJtsLbstZaMfxZajRoV/a2ap66aC6tLHjDslnAYJXVE=
+  private-key: 6E2WK81QBaDL2p+M7z87lK9KcvNFor3FPII4oCFZGEo=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: ULJ9
+  reserved: nPeQ
   udp: true
   mtu: 1280
 
@@ -102,8 +102,8 @@ masque-common: &masque-common
 proxies:
   - name: IR-DIALER-01
     <<: *warp-dialer-common
-    server: 162.159.195.230
-    port: 945
+    server: 188.114.97.75
+    port: 955
 
   - name: EU-ENTRY-01
     <<: *warp-entry-common
@@ -113,8 +113,8 @@ proxies:
 
   - name: IR-DIALER-02
     <<: *warp-dialer-common
-    server: 8.34.70.244
-    port: 7281
+    server: 188.114.97.114
+    port: 8742
 
   - name: EU-ENTRY-02
     <<: *warp-entry-common
@@ -124,8 +124,8 @@ proxies:
 
   - name: IR-DIALER-03
     <<: *warp-dialer-common
-    server: 8.34.70.254
-    port: 4177
+    server: 8.6.112.175
+    port: 878
 
   - name: EU-ENTRY-03
     <<: *warp-entry-common
@@ -135,8 +135,8 @@ proxies:
 
   - name: IR-DIALER-04
     <<: *warp-dialer-common
-    server: 188.114.96.251
-    port: 864
+    server: 188.114.97.101
+    port: 8319
 
   - name: EU-ENTRY-04
     <<: *warp-entry-common
@@ -146,8 +146,8 @@ proxies:
 
   - name: IR-DIALER-05
     <<: *warp-dialer-common
-    server: 162.159.195.221
-    port: 945
+    server: 8.34.70.118
+    port: 987
 
   - name: EU-ENTRY-05
     <<: *warp-entry-common
@@ -157,39 +157,39 @@ proxies:
 
   - name: MASQUE-01
     <<: *masque-common
-    private-key: MHcCAQEEINUKqOB6HNajtc+dyUYoRMRbi2Vu9wuxqxFjYISwQP8VoAoGCCqGSM49AwEHoUQDQgAEK7lDLNejMydg4ZUqsf9Qo6uIiTIGacUP3Sr0Hl87G2rfPZSBMBNM2RSfhxSLwaZbx3c+uGAlpNOYBiJEI4a/dw==
+    private-key: MHcCAQEEIGHlRa/HBkikWQcKGNRiaL1LM+KPGsvjnK0o2t/bIIXGoAoGCCqGSM49AwEHoUQDQgAEuknbtjMFzs1KbTihYCbGjG2qyeAY9dL+DaY5g+M3B25HafSy3SIHgLBRfVrhdS0vjeNeiYVW2V8CijnzKRnOrQ==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8acd:f2a2:f549:102:fc30
+    ipv6: 2606:4700:110:849d:b1ad:55f6:6f43:e3b1
     server: 162.159.198.26
     port: 8095
-    sni: www.visa.cn
+    sni: www.microsoft.com
 
   - name: MASQUE-02
     <<: *masque-common
-    private-key: MHcCAQEEINUKqOB6HNajtc+dyUYoRMRbi2Vu9wuxqxFjYISwQP8VoAoGCCqGSM49AwEHoUQDQgAEK7lDLNejMydg4ZUqsf9Qo6uIiTIGacUP3Sr0Hl87G2rfPZSBMBNM2RSfhxSLwaZbx3c+uGAlpNOYBiJEI4a/dw==
+    private-key: MHcCAQEEIGHlRa/HBkikWQcKGNRiaL1LM+KPGsvjnK0o2t/bIIXGoAoGCCqGSM49AwEHoUQDQgAEuknbtjMFzs1KbTihYCbGjG2qyeAY9dL+DaY5g+M3B25HafSy3SIHgLBRfVrhdS0vjeNeiYVW2V8CijnzKRnOrQ==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8acd:f2a2:f549:102:fc30
+    ipv6: 2606:4700:110:849d:b1ad:55f6:6f43:e3b1
     server: 162.159.198.43
     port: 1701
-    sni: cloudflare.dev
+    sni: cdn.jsdelivr.net
 
   - name: MASQUE-03
     <<: *masque-common
-    private-key: MHcCAQEEIHh0FybxBvy05MnZCjwZ3e2R9eOoEWgbhgfO1Sih4b5ToAoGCCqGSM49AwEHoUQDQgAECoWYDYYYuisGHgJDwBlKXh5l63IXJpQtlTE+5r/FM1NigPFnCor8NlB9TwvWOXvddKLqR2GfJJXKNnrQEhQlLQ==
+    private-key: MHcCAQEEIJjyC8Dlw1qHRWpY4bV9VinyCcSoxDcLHX97TzSjAxbvoAoGCCqGSM49AwEHoUQDQgAE1H7KJqJKIyC2TOULvfmqkimmZzTaXemcQCCsJ64sc+hv6eW28E8LYbi0sdr671709rqzVa3ko0Hr3uYNAsrUTg==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:84f8:f949:a6ce:c31c:28d3
+    ipv6: 2606:4700:110:8cc5:c1c7:713f:6af6:6319
     server: 162.159.198.169
     port: 4443
-    sni: www.kimi.ai
+    sni: www.bing.com
 
   - name: MASQUE-04
     <<: *masque-common
-    private-key: MHcCAQEEIHh0FybxBvy05MnZCjwZ3e2R9eOoEWgbhgfO1Sih4b5ToAoGCCqGSM49AwEHoUQDQgAECoWYDYYYuisGHgJDwBlKXh5l63IXJpQtlTE+5r/FM1NigPFnCor8NlB9TwvWOXvddKLqR2GfJJXKNnrQEhQlLQ==
+    private-key: MHcCAQEEIJjyC8Dlw1qHRWpY4bV9VinyCcSoxDcLHX97TzSjAxbvoAoGCCqGSM49AwEHoUQDQgAE1H7KJqJKIyC2TOULvfmqkimmZzTaXemcQCCsJ64sc+hv6eW28E8LYbi0sdr671709rqzVa3ko0Hr3uYNAsrUTg==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:84f8:f949:a6ce:c31c:28d3
+    ipv6: 2606:4700:110:8cc5:c1c7:713f:6af6:6319
     server: 162.159.198.232
     port: 443
-    sni: www.deepseek.com
+    sni: www.mit.edu
 
 proxy-groups:
   - name: ⚪PROXIES
